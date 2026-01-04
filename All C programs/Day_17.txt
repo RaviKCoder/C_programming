@@ -1,0 +1,208 @@
+Q1.SpyNumber
+Write C program to check given number is spy number or not using while loop and user defined function.
+-> A spy number is a number where the sum of its digits equals the product of its digits.
+For example :
+1124 is a spy number, because the sum of its digits is 1+1+2+4=8 and the product of its digits is 1*1*2*4=8 is equal
+
+case 1:
+Sample input : 22
+
+Sample Output : Is spy number 
+
+case 2:
+Sample input : 1124
+
+Sample Output :  Is spy number
+
+case 3:
+Sample input : 123
+
+Sample Output :  Is not spy number
+Sample Input
+1124
+Sample Output
+1124 is a Spy Number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,digit,digitsum=0,digitproduct=1;
+    scanf("%d",&n);
+    int m=n;
+    if(m>0)
+    {
+        while(m!=0)
+        {
+            digit=m%10;
+            digitsum=digitsum+digit;
+            digitproduct=digitproduct*digit;
+            m=m/10;
+        }
+        if(digitsum==digitproduct)
+        {
+              printf("%d is a Spy Number.",n);
+        }
+        else{
+            printf("%d is NOT a Spy Number.",n);
+        }
+      
+      
+
+    }
+    else
+    printf("Negative value NOT Allowed");
+    return 0;
+}
+
+2.PerfectNumber
+Write a C program to check the given number is a perfect number or not?
+
+If a sum of the multiples of the number excluding the given number is same as the original number then we can say that number is a perfect number.
+
+6 multiples are 1,2,3,6 : sum of multiples = 1+2+3 = 6
+
+6 is a perfect number.
+
+input :
+	Enter a number : 28
+output :
+	28 is a perfect number.
+Sample Input
+28
+Sample Output
+28 is a perfect number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,multiple,multiplesum=0,i=1;
+    scanf("%d",&n);
+    int m=n;
+    if(m>0)
+    {
+        while(i<=m/2)
+        {
+            if(m%i==0)
+            {
+                multiplesum=multiplesum+i;
+            }
+             i++;
+        }
+        if(n==multiplesum)
+          printf("%d is a perfect number.",n);
+        else
+          printf("%d is NOT a perfect number.",n);  
+    }
+    else
+     printf("Negative value Not Allowed");
+
+    return 0;
+}
+
+3.NeonNumber
+Write a C program that takes a number as input from the user and determine whether the number is a neon number or not. Develop it by using while loop.
+
+A Neon number is a number is a number where the sum of digits of square of the number is equal to the number itself.
+
+9 is a Neon number . Its square is 9*9 = 81 and sum of the digits 8+1 = 9 .So both are equal.
+Sample Input
+9
+Sample Output
+9 is a Neon number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,r,digitsum=0;
+    scanf("%d",&n);
+    int m=n;
+    if(m>0)
+    {
+        while(m!=0)
+        {
+            r=m%10;
+            digitsum=digitsum+r;
+            m=m/10;
+        }
+        if(digitsum==n) printf("%d is a Neon number.",n);
+        else printf("%d is NOT a Neon number.",n);
+    }
+    else
+     printf("Negative values are Not allowed");
+     return 0;
+}
+
+Q4.PrintTable
+Write a C program that takes a number and prints its multiplication table using a while loop.
+
+Sample Input:
+	Enter a number: 7
+Sample Output:
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+.
+.
+.
+7 x 9 = 63
+7 x 10 = 70
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i=1;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        while(i<=10)
+        {
+            printf("%d x %d = %d\n",n,i,n*i);
+            i++;
+        }
+    }
+    else if(n<0)
+    { 
+        printf("Negative values Not allowed");
+    }
+    else 
+    printf("Zero Not allowed");
+
+    return 0;
+}
+
+Q5.DigitAppearNumberOfTimes
+Write a C program to count how many times a specific digit  appears in a given number . 
+The program should use a while loop to iterate through the digits of the number and count how many times the specified digit appears.
+-> take two integer from the user first input is number and second input is which you want to search 
+->count the user given number how many times occurs in number.
+
+input :
+-------
+	Enter a number :123451
+	Enter a number want to search : 1
+output:
+	1 occurs 2 times.
+Sample Input
+1234534 2
+Sample Output
+2 occurs 1 times.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,sn,ldigit,count=0;
+    scanf("%d%d",&n,&sn);
+    while(n)
+    {
+        ldigit=n%10;
+        if(ldigit==sn)count++;
+        n=n/10;
+    }
+    printf("%d occurs %d times.",sn,count);
+    return 0;
+}

@@ -1,0 +1,1652 @@
+1.Sum of Elements
+-> Reads an integer N from the user to define the size of a dynamically allocated array.
+-> Prompts the user to input N integer values into the array.
+-> Calculates and prints the sum of all elements in the array.
+
+Sample TestCase :-
+--------------------------
+Input :-
+--------
+Enter the size of the array: 6  
+Enter 6 elements into the array:  
+8  2  3  4  5  6  
+
+Output :-
+---------
+The sum of all elements in the array is: 28  
+Sample Input
+5
+-2  -4  -6  -8  -10
+Sample Output
+The sum of all elements in the array is: -30
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,sum=0;
+    scanf("%d",&n);
+    int a[n];
+   if(n>0)
+   {
+      
+    for(int i=0;i<n;i++)
+    {
+       scanf("%d",&a[i]);
+       sum+=a[i]; 
+    }
+    printf("The sum of all elements in the array is: %d ",sum);
+   }
+   else if(n==0) printf("Invalid input. Array size must be greater than %d",n);
+   else printf("Invalid input. Array size must be a positive integer");
+   return 0;
+}
+
+Q2.Print Reverse Array
+Write a program in C to store N number of values in an array and display them in reverse order.
+
+Sample input :
+element - 0 : 2
+element - 1 : 5
+element - 2 : 7
+
+Sample output :
+The values store into the array are :2 5 7
+The values store into the array in reverse are :7 5 2
+Sample Input
+3
+1
+2
+3
+Sample Output
+The values stored into the array are: 1 2 3 
+The values stored into the array in reverse are: 3 2 1 
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    int b[n];
+    if(n>0)
+    {
+        printf("The values stored into the array are: ");
+        for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+            printf("%d ",a[i]);
+        }
+        printf("\nThe values stored into the array in reverse are: ");
+       for(j=0;j<n;j++ )
+       {
+         b[j]=a[--i];
+         printf("%d ",b[j]);
+       }
+    }
+    else printf("Invalid Number");
+    return 0;
+}
+
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+        printf("The values stored into the array are: ");
+        for(int i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+            printf("%d ",a[i]);
+        }
+        printf("\nThe values stored into the array in reverse are: ");
+        for(int j=n-1;j>=0;j--)
+        {
+            printf("%d ",a[j]);
+        }
+    }
+    else printf("Invalid Number");
+    return 0;
+}
+
+Q3.Sum Of Even And Sum Of Odd Elements
+Sum of Even-Indexed and Odd-Indexed Elements
+
+Ex:Enter the number of elements: 10
+Enter 10 elements: 1 2 3 4 5 6 7 8 9 10
+Sum of even-indexed elements = 25
+Sum of odd-indexed elements = 30
+Sample Input
+6
+10
+20
+30
+40
+50
+60
+Sample Output
+Sum of even-indexed elements = 90
+Sum of odd-indexed elements = 120
+
+ANS:
+#include<stdio.h>
+int main()
+{
+   int n,esum=0,osum=0;
+   scanf("%d",&n);
+   int a[n];
+   if(n>0)
+   {
+    for(int i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+        if(i%2==0) esum+=a[i];
+        else osum+=a[i];
+    }
+    printf("Sum of even-indexed elements = %d\n",esum);
+    printf("Sum of odd-indexed elements = %d",osum);
+   }
+   else printf("Invalid Number");
+   return 0; 
+}
+
+Q4.Even and Odd Indices
+Write a C program that performs the following tasks :-
+-------------------------------------------------------
+
+-> Dynamically allocate memory for an array to store 10 integer values.
+-> Use a for loop to prompt the user to input 10 integer values and store them in the array.
+-> Use separate for loops to print all the elements located at even indices and odd indices of the array.
+
+
+Sample Test Case :-
+-------------------------
+Input :-
+--------
+Enter 10 integer elements:  
+12 23 34 45 56 67 78 89 90 11  
+
+Output :-
+----------
+Elements at even indices are :-  
+Element at index 0: 12  
+Element at index 2: 34  
+Element at index 4: 56  
+Element at index 6: 78  
+Element at index 8: 90  
+
+Elements at odd indices are :-  
+Element at index 1: 23  
+Element at index 3: 45  
+Element at index 5: 67  
+Element at index 7: 89  
+Element at index 9: 11  
+Sample Input
+1 2 3 4 5 6 7 8 9 10
+Sample Output
+Elements at even indices are :-  
+Element at index 0: 1  
+Element at index 2: 3  
+Element at index 4: 5  
+Element at index 6: 7  
+Element at index 8: 9  
+
+Elements at odd indices are :-  
+Element at index 1: 2  
+Element at index 3: 4  
+Element at index 5: 6  
+Element at index 7: 8  
+Element at index 9: 10 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+        for(int i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Elements at even indices are :-\n");
+        for(int i=0;i<n;i+=2)
+        {
+            printf("Element at index %d: %d\n",i,a[i]);
+        }
+        printf("Elements at odd indices are :-\n");
+        for(int i=1;i<n;i+=2)
+        {
+            printf("Element at index %d: %d\n",i,a[i]);
+        }
+    }
+    else printf("Invalid input. Array size must be a positive integer.");
+    return 0;
+}
+
+Q5.Copy the elements of one array into another array
+Write a program in C to copy the elements of one array into another array?
+---------------------------------------------------------------------------
+
+Test-Case-1 :-
+---------------
+Input :-
+--------
+Array size: 5  
+Element at index 0: 1  
+Element at index 1: 2  
+Element at index 2: 3  
+Element at index 3: 4  
+Element at index 4: 5  
+
+Output :-
+---------
+The elements stored in the first array are: 1 2 3 4 5  
+The elements copied into the second array are: 1 2 3 4 5  
+
+Test-Case-2 :-
+---------------
+Input :-
+---------
+Array size: 1  
+Element at index 0: 100  
+
+Output :-
+----------
+The elements stored in the first array are: 100  
+The elements copied into the second array are: 100  
+
+Test-Case-3 :-
+---------------
+Input :-
+--------
+Array size: 4  
+Element at index 0: -5  
+Element at index 1: 0  
+Element at index 2: 15  
+Element at index 3: 20  
+
+Output :-
+----------
+The elements stored in the first array are: -5 0 15 20  
+The elements copied into the second array are: -5 0 15 20  
+
+Test-Case-4 :-
+--------------
+Input :-
+---------
+Array size: -3  
+
+Output :-
+----------
+Invalid input. Array size must be a positive integer.  
+
+Test-Case-5 :-
+---------------
+Input :-
+---------
+Array size: 0  
+
+Output :-
+---------
+Invalid input. Array size must be greater than zero.  
+Sample Input
+5
+1
+2
+3
+4
+5
+Sample Output
+The elements stored in the first array are: 1 2 3 4 5 
+The elements copied into the second array are: 1 2 3 4 5 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int a[n];
+    int b[n];
+    if(n>0)
+    {
+        printf("The elements stored in the first array are: ");
+        for(int i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+            printf("%d ",a[i]);
+        }
+        printf("\nThe elements copied into the second array are: ");
+       for(int j=0;j<n;j++ )
+       {
+         b[j]=a[j];
+         printf("%d ",b[j]);
+       }
+    }
+    else printf("Invalid input. Array size must be greater than zero.");
+    return 0;
+}
+
+
+------------------------------------------------------------------------------------------------------------------------
+Q1.Ascending Order
+Write a C program to sort a given array in ascending order. 
+The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+After sorting, the program should print the original array and the sorted array.
+
+Sample input : 
+Array: {64, 25, 12, 22, 11}
+
+Sample output :
+Original array: 64 25 12 22 11 
+Sample Input
+5
+64
+25
+12
+22
+11 
+Sample Output
+11 12 22 25 64
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in ascending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]>a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+
+Q2.Sorting in Descending Order
+Write a c program to print the array in  Descending Order
+
+Enter the number of elements: 5
+Enter 5 elements: 34 12 56 78 23
+Sample Input
+5
+78
+45
+65
+42
+85
+Sample Output
+Sorted array in descending order: 85 78 65 45 42 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in descending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]<a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+
+Q3.Bubble Sort
+-> The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+-> After sorting, the program should print both the original array and the sorted array.
+
+Sample Test Case :-
+--------------
+Input :-
+--------
+Array: {64, 25, 12, 22, 11}  
+
+Output :-
+---------
+Original array: 64 25 12 22 11  
+Sorted array in ascending order: 11 12 22 25 64  
+Sample Input
+10, -1, 4, 7, 3, -5
+Sample Output
+Original array: 10 -1 4 7 3 -5  
+Sorted array in ascending order: -5 -1 3 4 7 10
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int size,i,j;
+  
+    scanf("%d",&size);
+    int a[size];
+    if(size>0)
+    {
+      printf("Original array: ");
+      for(int i=0;i<size;i++)
+      {
+          scanf("%d",&a[i]);
+          printf("%d ",a[i]);
+      }
+      for(i=0;i<=size-2;i++)
+      {
+          for(j=i+1;j<size;j++)
+          {
+              if(a[i]>a[j])
+              {
+                  int temp=a[i];
+                  a[i]=a[j];
+                  a[j]=temp;
+              }
+          }
+      }
+      printf("\nSorted array in ascending order: ");
+      for( i=0;i<size;i++)
+      {
+          printf("%d ",a[i]);
+      }
+      
+    }
+    else printf("Invalid input. Array size must be a positive integer.");
+    return 0;
+}
+
+Q4.Find Maximum And Minimum
+Write a C program to find the minimum and maximum elements of a given array.
+
+Sample input:
+Array: {23, 45, 12, 78, 5, 89, 34}
+
+Sample output :
+Minimum element: 5
+Maximum element: 89
+Sample Input
+7
+23 45 12 78 5 89 34
+Sample Output
+Minimum element: 5
+Maximum element: 89
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,min,max;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(min=max=a[0],i=1;i<n;i++)
+    {
+        if(min>a[i]) min=a[i];
+        if(max<a[i]) max=a[i];
+    }
+    printf("Minimum element: %d\nMaximum element: %d",min,max);
+    return 0;
+}
+------------------------------------------------------------------------------------------------------------
+Q1.Ascending Order
+Write a C program to sort a given array in ascending order. 
+The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+After sorting, the program should print the original array and the sorted array.
+
+Sample input : 
+Array: {64, 25, 12, 22, 11}
+
+Sample output :
+Original array: 64 25 12 22 11 
+Sample Input
+5
+64
+25
+12
+22
+11 
+Sample Output
+11 12 22 25 64
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in ascending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]>a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+
+Q2.Sorting in Descending Order
+Write a c program to print the array in  Descending Order
+
+Enter the number of elements: 5
+Enter 5 elements: 34 12 56 78 23
+Sample Input
+5
+78
+45
+65
+42
+85
+Sample Output
+Sorted array in descending order: 85 78 65 45 42 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in descending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]<a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+
+Q3.Bubble Sort
+-> The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+-> After sorting, the program should print both the original array and the sorted array.
+
+Sample Test Case :-
+--------------
+Input :-
+--------
+Array: {64, 25, 12, 22, 11}  
+
+Output :-
+---------
+Original array: 64 25 12 22 11  
+Sorted array in ascending order: 11 12 22 25 64  
+Sample Input
+10, -1, 4, 7, 3, -5
+Sample Output
+Original array: 10 -1 4 7 3 -5  
+Sorted array in ascending order: -5 -1 3 4 7 10
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int size,i,j;
+  
+    scanf("%d",&size);
+    int a[size];
+    if(size>0)
+    {
+      printf("Original array: ");
+      for(int i=0;i<size;i++)
+      {
+          scanf("%d",&a[i]);
+          printf("%d ",a[i]);
+      }
+      for(i=0;i<=size-2;i++)
+      {
+          for(j=i+1;j<size;j++)
+          {
+              if(a[i]>a[j])
+              {
+                  int temp=a[i];
+                  a[i]=a[j];
+                  a[j]=temp;
+              }
+          }
+      }
+      printf("\nSorted array in ascending order: ");
+      for( i=0;i<size;i++)
+      {
+          printf("%d ",a[i]);
+      }
+      
+    }
+    else printf("Invalid input. Array size must be a positive integer.");
+    return 0;
+}
+
+Q4.Find Maximum And Minimum
+Write a C program to find the minimum and maximum elements of a given array.
+
+Sample input:
+Array: {23, 45, 12, 78, 5, 89, 34}
+
+Sample output :
+Minimum element: 5
+Maximum element: 89
+Sample Input
+7
+23 45 12 78 5 89 34
+Sample Output
+Minimum element: 5
+Maximum element: 89
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,min,max;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(min=max=a[0],i=1;i<n;i++)
+    {
+        if(min>a[i]) min=a[i];
+        if(max<a[i]) max=a[i];
+    }
+    printf("Minimum element: %d\nMaximum element: %d",min,max);
+    return 0;
+}
+------------------------------------------------------------------------------------------------------
+ Qn:-1
+PrintAllEvenElementsAndCount
+Write a program in C to print all even elements and count in arrays.
+
+Input :
+ Enter array size : 5 
+ Enter 5 elements in the array :  25 47 42 56 32
+
+Expected Output :
+The Even elements are : 42 56 32
+Total number of even : 3
+Sample Input
+5
+25
+47
+42
+56
+32
+Sample Output
+The Even elements are: 42 56 32 
+Total number of even: 3
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,j=0;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    printf("The Even elements are: ");
+    for(i=0;i<n;i++)
+    { 
+        if(a[i]%2==0)
+        printf("%d ",a[i],j++);
+    }
+    printf("\nTotal number of even: %d",j);
+
+}
+
+*********************************************************************************************
+
+Qn:2--PrintAllOddElementsAndCount
+Write a program in C to print all odd elements and count in arrays.
+
+Input :
+ Enter array size : 5 
+ Enter 5 elements in the array :  25 47 42 56 32
+
+Expected Output :
+	The Odd elements are : 25 47
+	Total number of odd : 2
+
+Sample Input
+5
+25
+47
+42
+56
+32
+Sample Output
+The Odd elements are: 25 47 
+Total number of odd: 2
+
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,j=0;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    printf("The Odd elements are: ");
+    for(i=0;i<n;i++)
+    { 
+        if(a[i]%2!=0)
+        printf("%d ",a[i],j++);
+    }
+    printf("\nTotal number of odd: %d",j);
+
+}
+*******************************************************************************************************************************************************
+
+
+Qn:-3  
+Airthmatic Operation of all Array Elements
+Write a program in C to store elements in an array and Perform the arithmetic operation on the array 
+    Test case as:
+    |- with the less line of code
+    |- common element to use while calculating the equation 
+ 
+Input :
+	Enter array size : 4
+	Enter 4 elements : 1 2 3 4
+Output as:  
+    sum= 10;
+    sub= -8
+    multi= 24
+Sample Input
+5
+1
+2
+3
+4
+5
+Sample Output
+sum= 15
+sub= -15
+multi= 120
+
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,sum=0,sub=0,multi=1;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(i=0;i<n;i++)
+    { 
+     sum=sum+a[i];
+     sub=sub-a[i];
+     multi=multi*a[i];
+    }
+    printf("sum= %d\nsub= %d\nmulti= %d",sum,sub,multi);
+
+}
+******************************************************************************************************
+
+Qn:-4  Ascending Order
+Write a C program to sort a given array in ascending order. 
+The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+After sorting, the program should print the original array and the sorted array.
+
+Sample input : 
+Array: {64, 25, 12, 22, 11}
+
+Sample output :
+Original array: 64 25 12 22 11 
+Sample Input
+5
+64
+25
+12
+22
+11 
+Sample Output
+11 12 22 25 64
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,t,j;
+    scanf("%d",&n);
+    if(n>0)
+    {
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(i=0;i<n-2;i++)
+    { 
+        for(j=0;j<n-1-i;j++)
+        {
+            if(a[j]>a[j+1])
+            {
+                t=a[j];
+                a[j]=a[j+1];
+                a[j+1]=t;
+            }
+        }
+        
+     
+    }
+    printf("Sorted array in ascending order: ");
+    for(i=0;i<n;i++)
+    {
+        printf("%d ",a[i]);
+    }
+    }
+    else
+    {
+        printf("Invalid Size");
+    }
+
+}
+
+*************************************************************************************************************
+Qn:-5
+Sorting in Descending Order
+Write a c program to print the array in  Descending Order
+
+Enter the number of elements: 5
+Enter 5 elements: 34 12 56 78 23
+Sample Input
+5
+78
+45
+65
+42
+85
+Sample Output
+Sorted array in descending order: 85 78 65 45 42 
+
+
+Ans:-
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in descending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]<a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+--------------------------------------------------------------------------------------------
+Qn:-1
+Find Pair
+Write a program to print pairs of two number whose sum is equals to given number
+
+Test Case 1 :
+-------------
+input :
+size = 8
+array elements = -3 -2 1 2 4 5 6 7
+given number = 2
+
+output :
+Pairs with sum 2 are:
+(-3, 5)
+(-2, 4)
+
+
+Test Case 2 :
+-------------
+input :
+size = 10
+array elements = 1 2 3 4 5 6 7 8 9 10
+given number = 10
+
+output :
+Pairs with sum 10 are:
+(1, 9)
+(2, 8)
+(3, 7)
+(4, 6)
+
+
+Test Case 3 :
+-------------
+input :
+size = 5
+array elements = 1 2 3 4 5
+given number = 10
+
+output :
+No Pairs
+
+Sample Input
+8
+-3
+-2
+1
+2
+4
+5
+6
+7
+2
+Sample Output
+(-3, 5)
+(-2, 4)
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,sum,j;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    scanf("%d",&sum);
+    int f=0;
+    for(i=0;i<n;i++)
+    {
+        
+        for(j=i+1;j<n;j++)
+        {
+            
+            if(a[i]+a[j]==sum)
+            {
+               printf("(%d, %d)\n",a[i],a[j]);
+               f=1;
+            }
+        
+        }
+
+    }
+    if(f==0)
+    printf("No Pairs");
+    
+}
+*****************************************************************************************************************
+Qn:-2
+OddNumberTimes
+Write a program in C to find the number occurring odd number of times in an array.
+
+All numbers occur even number of times except one number which occurs odd number of times.
+
+
+Test Case 1 :
+---------------
+ Input :
+ Enter array size : 9 
+ Enter 9 elements in the array : 8 3 8 5 4 3 4 3 5
+
+ Expected Output :
+ The element odd number of times is : 3
+
+
+Test Case 2 :
+---------------
+ Input :
+ Enter array size : 8 
+ Enter 9 elements in the array : 1 1 3 1 2 3 2 2
+
+ Expected Output :
+ The element odd number of times is : 1 2
+
+
+Test Case 3 :
+---------------
+ Input :
+ Enter array size : 8 
+ Enter 9 elements in the array : 1 1 2 2 1 1 3 3
+
+ Expected Output :
+ Element Not Found
+
+Sample Input
+9
+8
+3
+8
+5
+4
+3
+4
+3
+5
+Sample Output
+The element odd number of times is :3 
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,j,c;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    printf("The element odd number of times is :");
+    for(i=0;i<n;i++)
+    {
+        c=0;
+        
+        for(j=i;j<n;j++)
+        {
+            
+            if(a[i]==a[j])
+            {
+               c++;
+            }
+        }
+      if ( c>1 && c%2!=0)
+             {
+               printf("%d ",a[i]);
+             }
+
+
+    }
+    
+}
+
+********************************************************************************************
+Qn:-3
+FindSecondLargestElement
+
+Write a program to print Second Largest Element of array.
+
+Test Case 1 :
+-------------
+size = 9
+elements = 1 2 3 4 5 6 1 6 4
+output : 5
+
+
+Test Case 2 :
+-------------
+size = 5
+elements = 1 1 1 1 1
+output : Not Found
+
+Test Case 3 :
+-------------
+size = 1
+elements = 1 
+output : Not Found
+Sample Input
+9
+1
+2
+3
+4
+5
+6
+1
+6
+4
+Sample Output
+Second Largest element is :-5
+
+
+
+Ans:-
+#include<stdio.h>
+
+int  main()
+{
+
+    int n,c=0;
+    scanf("%d",&n);
+    int a[n];
+    for(int i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+        {
+            if(a[i]>a[j])
+            {
+                int t=a[i];
+                a[i]=a[j];
+                a[j]=t;
+            }
+        }
+    }    
+    for(int i=1;i<n;i++)
+    {
+        if(a[i]<a[0])
+        {
+            printf("\nSecond Largest element is :-%d",a[i]);
+            c++;
+            break;
+        }
+
+    }
+    if(c==0)
+    {
+        printf("Not Found");
+    }
+}
+
+
+*************************************************************************************************************************
+Qn:-4
+PrintUniqueElements
+Write a C program to print all the unique elements from an array.
+
+Sample input :
+Enter the number of elements in the array: 6
+Enter 6 elements: 10 20 20 30 40 10
+
+Sample output :
+Unique elements in the array: 30 40
+Sample Input
+6
+10 20 20 30 40 10
+Sample Output
+30 40
+
+
+Ans:-
+
+#include<stdio.h>
+int main()
+{
+    int n,c=0;
+    scanf("%d", &n);
+    int a[n];
+    for(int i=0; i<n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+    for (int i = 0; i<n; i++) {
+        c=0;
+        for(int j=0; j<n; j++)
+        {
+        if (a[i] == a[j]) {
+           c++;
+        }
+        }
+        if(c==1)
+        printf("%d ", a[i]);
+    }
+}
+
+************************************************************************************************************************
+Qn:-5
+FindSecondSmollestElement
+Write a program to print Second Smallest Element of array.
+
+Test Case 1 :
+-------------
+size = 9
+elements = 1 9 3 4 5 6 1 6 4
+output : 3
+
+
+Test Case 2 :
+-------------
+size = 5
+elements = 1 1 1 1 1
+output : Not Found
+
+Test Case 3 :
+-------------
+size = 1
+elements = 1 
+output : Not Found
+Sample Input
+9
+1
+9
+3
+4
+5
+6
+1
+6
+4
+Sample Output
+second smollest element :- 3
+
+
+
+Ans:-
+#include<stdio.h>
+
+int  main()
+{
+
+    int n,c=0;
+    scanf("%d",&n);
+    int a[n];
+    for(int i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+        {
+            if(a[i]<a[j])
+            {
+                int t=a[i];
+                a[i]=a[j];
+                a[j]=t;
+            }
+        }
+    }    
+    for(int i=1;i<n;i++)
+    {
+        if(a[i]>a[0])
+        {
+            printf("\nsecond smollest element :- %d",a[i]);
+            c++;
+            break;
+        }
+
+    }
+    if(c==0)
+    {
+        printf("Not Found");
+    }
+}
+
+-----------------------------------------------------------------------------------------------------
+Qn:-1
+Program Questions
+CountTheFrequencyOfEachElement
+Write a program in C to count the frequency of each element of an array.
+
+Sample input :
+Enter size of array : 5
+Enter 5 elements    : 43 25 12 43 43 
+
+Sample output :
+The frequency of all elements of an array :
+25 occurs 1 times
+12 occurs 1 times
+43 occurs 3 times
+Sample Input
+5
+43 25 12 43 43
+Sample Output
+25 occurs 1 times
+12 occurs 1 times
+43 occurs 3 times
+
+
+
+Ans:-#include<stdio.h>
+int main()
+{
+    int n,i,j,c;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    printf("The frequency of all elements of an array:\n");
+    for(i=0;i<n;i++)
+    {
+        c=1;
+        if(a[i]!=-1){
+        for(j=i+1;j<n;j++)
+        {
+            if(a[i]==a[j])
+            {
+                c++;
+                a[j]=-1;
+            }
+        }
+        printf("%d occurs %d times\n",a[i],c);
+    }
+    }
+}
+
+*****************************************************************************************************
+QN;-2
+DeleteElementGivenElementFromArray
+Write a C program to delete a given element from an array.
+
+Sample input :
+Enter the number of elements in the array: 8
+Enter 8 elements : 10 20 30 30 30 40 50 30
+Enter the element to be deleted: 30
+
+Sample output :
+Array after deletion: 10 20 40 50
+Sample Input
+8
+10 20 30 30 30 40 50 30
+30
+Sample Output
+10 20 40 50
+
+*******************************************************************************************
+Qn:-3
+Remove Unique Elements
+[Title:- Remove Unique Elements]
+---------------------------------
+Write a c program to remove all unique elements from an array and return a new array containing only the duplicate elements.
+
+The program should take an array of integers as input, process it to remove the unique elements, and return a new array with only the elements that occur more than once.
+
+Example :-
+----------
+Input: arr = {1, 2, 3, 1, 1, 1, 2, 4, 5}
+Output: [1, 2, 1, 1, 1, 2]
+
+Test-Cases :-
+-------------
+Test-Case-1 :-
+--------------
+Input :- arr = {1, 2, 3, 1, 1, 1, 2, 4, 5}
+--------
+Output :- 1 2 1 1 1 2
+---------
+Explanation: Only the duplicate elements 1 and 2 are retained in the output array.
+
+Test-Case-2 :-
+--------------
+Input :- arr = {5, 6, 7, 8, 9}
+--------
+Output :- 
+---------
+Explanation :- All elements are unique, so the output is an empty array.
+--------------
+
+Test-Case-3 :-
+--------------
+Input :- arr = {1, 1, 1, 1, 1}
+--------
+Output :- 1 1 1 1 1
+----------
+Explanation :- All elements are duplicates, so the output is the same as the input.
+--------------
+
+Test-Case-4 :-
+--------------
+Input :- arr = {} -> if size of the array is 0
+--------
+Output :- 
+----------
+Explanation :- The input is an empty array, so the output is also an empty array. Would you like me to provide the Java code implementation for this question?
+--------------
+Sample Input
+5
+1
+2
+3
+1
+2
+Sample Output
+1 2 1 2 
+
+
+Ans:-
+
+#include<stdio.h>
+int main()
+{
+    int n,c=0;
+    scanf("%d", &n);
+    int a[n];
+    for(int i=0; i<n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+    for (int i = 0; i<n; i++) {
+        c=0;
+        for(int j=0; j<n; j++)
+        {
+        if (a[i] == a[j]) {
+           c++;
+        }
+        }
+        if(c>1)
+        printf("%d ", a[i]);
+    }
+}
+------------------------------------------
+------------------------------------------------------------------------
+Qn:1`
+RotateAnArray
+Write a program in C to rotate an array by N positions.
+
+- Prompt the user to input the size of the array.
+- Input the elements of the array.
+- Input the position to rotate (the number of positions by which the array should be rotated).
+- if the array size is 0 or negative it should print an appropriate message.
+
+Test Case 1:
+-----------
+input :
+	Enter size of array: 11
+	Enter 11 elements: 0 3 6 9 12 14 18 20 22 25 27
+	Enter the position: 4
+Output:
+	After rotating from 4th position the array is: 12 14 18 20 22 25 27 0 3 6 9
+
+Test Case 2:
+-----------
+input :
+	Enter size of array: 6
+	Enter 6 elements: 10 20 30 40 50 60
+	Enter the position: 2
+Output:
+	After rotating from 2th position the array is: 30 40 50 60 10 20
+
+Test Case 3:
+-----------
+input :
+	Enter size of array: 5
+	Enter 5 elements: 1 2 3 4 5
+	Enter the position: 0
+Output:
+	After rotating from 0th position the array is: 1 2 3 4 5
+
+Test Case 4:
+-----------
+input :
+	Enter size of array: 7
+	Enter 7 elements: 10 20 30 40 50 60 70
+	Enter the position: 7
+Output:
+	After rotating from 7th position the array is: 10 20 30 40 50 60 70
+Sample Input
+11
+0 3 6 9 12 14 18 20 22 25 27
+4
+Sample Output
+12 14 18 20 22 25 27 0 3 6 9
+
+
+
+Ans:-
+
+
+********************************************************************************************************************************
+
+Qn:-2
+DeleteElementGivenElementFromArray
+Write a C program to delete a given element from an array.
+
+Sample input :
+Enter the number of elements in the array: 8
+Enter 8 elements : 10 20 30 30 30 40 50 30
+Enter the element to be deleted: 30
+
+Sample output :
+Array after deletion: 10 20 40 50
+Sample Input
+8
+10 20 30 30 30 40 50 30
+30
+Sample Output
+10 20 40 50
+
+
+Ans:-
+
+**************************************************************************************************************************************
+Qn:-3
+Rearrange Array Elements (Move Zeros to Front)
+[Title:- Rearrange Array Elements (Move Zeros to Front)]
+--------------------------------------------------------
+Write a C program to rearrange the elements of a given array by moving all zeros to the front while maintaining the relative order of non-zero elements.
+
+Example :-
+----------
+Input :-
+--------
+[1, 0, 2, 0, 4, 5, 0, 3, 0]
+
+Output :-
+---------
+[0, 0, 0, 0, 1, 2, 4, 5, 3]
+
+Test Cases :-
+--------------
+Test Case-1 :- Valid
+--------------
+Input: {1, 0, 2, 0, 4, 5, 0, 3, 0}
+Output: {0, 0, 0, 0, 1, 2, 4, 5, 3}
+
+Test Case-2 :- Valid
+--------------
+Input: {0, 0, 0, 1, 2, 3}
+Output: {0, 0, 0, 1, 2, 3}
+
+Test Case-3 :- Invalid
+--------------
+Input: {} -> if size of the array is 0
+Output: No elements in the array.
+Sample Input
+9
+1
+0
+2
+0
+3
+0
+4
+0
+5
+Sample Output
+0 0 0 0 1 2 3 4 5 

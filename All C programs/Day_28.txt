@@ -1,0 +1,199 @@
+Q1.Ascending Order
+Write a C program to sort a given array in ascending order. 
+The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+After sorting, the program should print the original array and the sorted array.
+
+Sample input : 
+Array: {64, 25, 12, 22, 11}
+
+Sample output :
+Original array: 64 25 12 22 11 
+Sample Input
+5
+64
+25
+12
+22
+11 
+Sample Output
+11 12 22 25 64
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in ascending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]>a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+
+Q2.Sorting in Descending Order
+Write a c program to print the array in  Descending Order
+
+Enter the number of elements: 5
+Enter 5 elements: 34 12 56 78 23
+Sample Input
+5
+78
+45
+65
+42
+85
+Sample Output
+Sorted array in descending order: 85 78 65 45 42 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    if(n>0)
+    {
+      for(i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+        printf("Sorted array in descending order: ");
+        for(i=0;i<n-1;i++)
+        {
+           for(j=0;j<n-1-i;j++)
+           {
+            if(a[j]<a[j+1])
+            {
+                int temp=a[j];
+                a[j]=a[j+1];
+                a[j+1]=temp;
+            }
+           }
+        }
+        for(i=0;i<n;i++)
+        {
+            printf("%d ",a[i]);
+        }
+    }
+  else printf("Invalid Size");
+    return 0;
+}
+
+Q3.Bubble Sort
+-> The program should use the bubble sort algorithm to compare adjacent elements and swap them if they are in the wrong order.
+-> After sorting, the program should print both the original array and the sorted array.
+
+Sample Test Case :-
+--------------
+Input :-
+--------
+Array: {64, 25, 12, 22, 11}  
+
+Output :-
+---------
+Original array: 64 25 12 22 11  
+Sorted array in ascending order: 11 12 22 25 64  
+Sample Input
+10, -1, 4, 7, 3, -5
+Sample Output
+Original array: 10 -1 4 7 3 -5  
+Sorted array in ascending order: -5 -1 3 4 7 10
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int size,i,j;
+  
+    scanf("%d",&size);
+    int a[size];
+    if(size>0)
+    {
+      printf("Original array: ");
+      for(int i=0;i<size;i++)
+      {
+          scanf("%d",&a[i]);
+          printf("%d ",a[i]);
+      }
+      for(i=0;i<=size-2;i++)
+      {
+          for(j=i+1;j<size;j++)
+          {
+              if(a[i]>a[j])
+              {
+                  int temp=a[i];
+                  a[i]=a[j];
+                  a[j]=temp;
+              }
+          }
+      }
+      printf("\nSorted array in ascending order: ");
+      for( i=0;i<size;i++)
+      {
+          printf("%d ",a[i]);
+      }
+      
+    }
+    else printf("Invalid input. Array size must be a positive integer.");
+    return 0;
+}
+
+Q4.Find Maximum And Minimum
+Write a C program to find the minimum and maximum elements of a given array.
+
+Sample input:
+Array: {23, 45, 12, 78, 5, 89, 34}
+
+Sample output :
+Minimum element: 5
+Maximum element: 89
+Sample Input
+7
+23 45 12 78 5 89 34
+Sample Output
+Minimum element: 5
+Maximum element: 89
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,min,max;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(min=max=a[0],i=1;i<n;i++)
+    {
+        if(min>a[i]) min=a[i];
+        if(max<a[i]) max=a[i];
+    }
+    printf("Minimum element: %d\nMaximum element: %d",min,max);
+    return 0;
+}

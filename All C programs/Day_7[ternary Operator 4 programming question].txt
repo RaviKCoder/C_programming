@@ -1,0 +1,147 @@
+Que 1 :
+========
+
+Write a C program using the ternary operator to calculate the electricity bill for a given number of units consumed by a customer.
+For the first 100 units, the rate is Rs. 3.00 per unit.
+For any additional units beyond 100, the rate is Rs. 4.50 per unit.
+
+Example 1: Units consumed less than or equal to 100
+Sample Input: units consumed : 75
+Sample Output: The total electricity bill is: Rs. 225.00
+        
+Example 2: Units consumed more than 100
+Sample Input: units consumed: 150
+Sample Output: The total electricity bill is: Rs. 525.00
+        
+Example 3: Units consumed exactly 0
+Sample Input: units consumed: 0
+Sample Output: The total electricity bill is: Rs. 0.00
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    float units;
+    printf("Enter units consumed by user:");
+    scanf("%f",&units);
+    float bill;
+    if(units<=100)
+    bill = units*3;
+    else if(units>100)
+    bill = 100 *3+(units-100)*4.5;
+    else 
+    bill = 0;
+    
+    printf("The total electricity bill is:Rs.%.2f",bill);
+    
+    return 0;
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    float units;
+    printf("Enter units consumed by user:");
+    scanf("%f",&units);
+    units<=100 ? printf("The total electricity bill is:Rs.%.2f\n",(units*3)) :
+    units>100 ? printf("The total electricity bill is Rs.%.2f\n",(100*3)+(units-100)*4.5) :
+    printf("The total electricity bill is Rs.%.2f",units*0);
+    return 0;
+}
+
+Ques  2 :
+==========
+Develop a program on a payroll system for a company. The system needs to calculate the salary of an employee based on their employee type ('M' for manager or 'H' for HR employee) and their basic salary. 
+For managers, their salary should be increased by 10% as a performance bonus and for HR  increased by 5% . Write a C program that takes the employee type and basic salary as inputs and calculates the increased salary using the ternary operator.
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    char etype;
+    int sal;
+    printf("Enter employee type and their salary:");
+    scanf("%c%d",&etype,&sal);
+    etype=='M' ? printf("increased salary of manager is : Rs.%.2f \nTotal salary of manager : Rs.%.2f",(sal*0.1),(sal+sal*0.1)) :
+    etype=='H' && printf("increased salary of HR manager is : Rs.%.2f\nTotal salary of HR employee is : Rs.%.2f",(sal*0.05),(sal+sal*0.05));
+    return 0;
+}
+ANS2:
+
+#include<stdio.h>
+int main()
+{
+    char etype;
+    int sal;
+    printf("Enter employee type and their salary:");
+    scanf("%c%d",&etype,&sal);
+    etype=='M' ? printf("increased salary of manager is : Rs.%.2f \nTotal salary of manager : Rs.%.2f",(sal*0.1),(sal+sal*0.1)) :
+    etype=='H';printf("increased salary of HR manager is : Rs.%.2f\nTotal salary of HR employee is : Rs.%.2f",(sal*0.05),(sal+sal*0.05));
+    return 0;
+}
+
+
+Ques  3 :
+==========
+
+Write a C program to find the second largest of three numbers using only the ternary operator.
+The program should take three numbers as input.
+Use a nested ternary expression to determine the second largest.
+
+Expected Input and Output: 
+Test case 1:
+Enter three numbers: 10 25 15
+Second largest number: 15
+
+Test case 2:
+Enter three numbers: 30 20 10
+Second largest number: 20
+
+Test case 3:
+Enter three numbers: 5 50 25
+Second largest number: 25
+
+ANS:
+#include <stdio.h>
+
+int main()
+{
+    int n1,n2,n3;
+    printf("Enter 1st 2nd and 3rd number");
+    scanf("%d%d%d",&n1,&n2,&n3);
+    (n1>n2&&n1>n3)&&(n2>n3)?printf("%d is 2nd largest",n2):n2<n3?printf("%d is 2nd largest",n3) :
+    (n2>n1&&n2>n3)&&(n1>n3)?printf("%d is 2nd largest",n1):n1<n3?printf("%d is 2nd largest",n3) :
+    (n3>n1&&n3>n2)&&(n1>n2)?printf("%d is 2nd largest",n1):n1<n2&&printf("%d is 2nd largest",n2);
+
+    return 0;
+}
+
+Ques  4 :
+==========
+
+Write a C program that takes a number (1-7) as input, where:
+1 = Monday, 2 = Tuesday, ..., 7 = Sunday
+The program should output "Weekend" for Saturday (6) and Sunday (7), otherwise output "Weekday".
+Use only the ternary operator to determine the result.
+
+Input as : 
+Enter a number (1-7) representing the day of the week: 5  
+Day Type: Weekday  
+
+Enter a number (1-7) representing the day of the week: 6  
+Day Type: Weekend
+
+ANS:
+#include <stdio.h>
+
+int main()
+{
+    int n;
+    printf("Enter any number between 1-7:");
+    scanf("%d",&n);
+    (n==6||n==7) ? printf("Weekend"): (n<=5) ? printf("Weekday") : 
+    (n>7) && printf("Invalid choice");
+
+    return 0;
+}  

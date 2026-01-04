@@ -1,0 +1,423 @@
+Question : 1
+----------------------
+Write a C program that takes 2 number as input and store that number in a variable, First input for radius of a Circle and 2nd input for side of a Square. Then calculate the area of Circle and Square and display it.
+Area of circle : πr^2 [π = 3.14159 , r is the radius]
+Area of square : a^2 [ a is side of the square]
+
+Input as :
+Enter radius of Circle : 12
+Enter side of Square : 5
+
+Output as :
+Area of Circle is : 452.16
+Area of Square is : 25
+
+ANS:
+
+#include<stdio.h>
+int main()
+{
+    float r,aoc;
+    int a,aos;
+    printf("Enter radius of circle:");
+    scanf("%f",&r);
+    printf("Enter side of square:");
+    scanf("%d",&a);
+    aoc=3.14*r*r;
+    aos=a*a;
+    printf("Area of circle is :%.2f\n",aoc);
+    printf("Area of square is :%d",aos);
+    return 0;
+}
+
+Question : 2
+--------------------
+Write a program in C that takes number of days as an input. Find and display number of years, months and days.
+Input : 520
+1 years, 5 months, 5 days
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int nod,year,month,day;
+    printf("Enter number of days:");
+    scanf("%d",&nod);
+    year=nod/365;
+    printf("years %d ,",year);
+    month=(nod-(year*365))/30;
+     printf("month %d ,",month);
+    day=(nod-(year*365))%30;
+    printf("days %d",day);
+    return 0;
+}
+
+        
+Question : 3
+-----------------------
+Write a program that takes two numbers as input and uses the ternary operator to check if the first number is divisible by the second number. Display an appropriate message accordingly.
+
+Input as :
+Enter two Number : 10 5
+
+Output as :
+10 is Divisible by 5.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n1,n2;
+    printf("Enter any two numbers:");
+    scanf("%d %d",&n1,&n2);
+    n1%n2==0 ? printf("%d is divisible by %d",n1,n2):printf("%d is not divisible by %d",n1,n2);
+    return 0;
+}
+
+
+Question - 4
+-----------------------
+Write a c program to find the next multiple of 10 of a given two digit number, if the given number's last digit is less than 5 then 
+find the previous multiple of 10 and if the given number's last digit is greater than or equal to 5 then find the next multiple of 10.
+[Don't use if else]
+1. Solve it without using ternary operator[? :]
+2. Solve it by using Logical Operators[&& , ||].
+3. Solve it without using ternary operator and Logical operator.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any two digit number:");
+    scanf("%d",&n);
+    n%10>=5 && printf("next multiplication of 10 is:%d ",(n/10+1)*10) || n%10<5 && printf("previous multiplication of 10 is:%d",n/10*10);
+    return 0;
+}
+
+
+
+MCQ
+----------
+Q1. 
+void main() {
+
+printf("%d ", 2 + 3 * 4 + 5 == 45);
+printf("%d ", 2 + 3 * 4 + 5 == 19);
+printf("%d ", (2 + 3) * (4 + 5) == 45);
+}
+
+
+
+a) 1 0 1
+b) 1 1 0
+c) 0 0 1
+d) 0 1 1
+e) None
+ANS:0 1 1
+
+Q2. 
+What will be the output of the following C code?
+
+void main() {
+int a = 1, b = 4, c = 10;
+c = a = 10 == b + 6;
+printf(“a=%d, b=%d, c=%d”, a, b, c);
+}
+
+a) a=10, b=4, c=1
+b) a=1, b=4, c=0
+c) a=0, b=10, c=1
+d) Compiler Error
+e) a=1, b=4, c=1
+
+ANS:a=1,b=4,c=1
+
+Q3.
+void main() {
+printf(“%d “, 5 && 3);
+printf(“%d “, 0 || -3);
+}
+
+
+a) 0 0
+b) 1 1
+c) 1 0
+d) 0 1
+e) 0 2
+
+ANS:1 1
+
+Q4.
+What will be the output ?
+float a = 5/2;
+float b = 5/2.0;
+float c = 5.0/2;
+float d = 5.0/2.0;
+
+
+
+a) a=2.5, b=2.5, c=2.5, d=2.5
+b) a=2, b=2.5, c=2.5, d=2.5
+c) a=2.0, b=2.5, c=2.5, d=2.5
+d) a=2.0, b=2.0, c=2.5, d=2.0
+e) None
+ANS:a=2.0,b=2.5,c=2.5,d=2.5
+
+Q5.
+What will be the output of the following C code?
+
+#include <stdio.h>
+void main()
+{
+    int x = 1, y = 0, z = 5;
+    int a = x && y && z++;
+    printf("%d", z);
+}
+
+
+a) 5
+b) 1
+c) 0
+d) 6
+ANS:5
+
+
+Q6.
+#include <stdio.h>
+
+int main() {
+    
+int a = 5;
+int b = 4;
+a += b % a;
+    printf("%d",a);
+
+    return 0;
+}
+
+A. 7
+B. 8
+C. 9
+D. 10
+E. 9.0
+ANS:9
+
+Q7.
+Which of the following operator takes only integer operands ?
+
+A.+
+B.*
+C./
+D.%
+E.None of these
+ANS:%
+
+Q8.
+In an expression involving || operator ,evaluation
+
+I. Will be stopped if one of its components evaluates to false 
+II. Will be stopped if one of its components evalutes to true
+III. Takes place from right to left
+IV. Takes place from left to right
+
+A.I and II
+B.I and III
+C.II and III
+D.II and IV
+E.III and IV
+ANS:II and IV
+
+Q9.
+what is the Output :
+
+void main()
+{
+ 
+int i =10;
+i=!i>14;
+printf("i=%d",i);
+}
+
+A.10
+B.14
+C.0
+D.1
+E.None of these
+ANS:0
+
+Q10.
+#include <stdio.h>
+
+int main() {
+    int a = 3, b = 4, c = 0;
+    int res = !a || !b && !c;
+    printf("%d", res);
+    return 0;
+}
+A) 0
+B) 1
+C) 2
+D) Compiler error
+ANS:0
+
+Q11.
+#include <stdio.h>
+
+int main() {
+    char ch = 'D';
+    printf("%c", ch && 'Z' ? ch + 3 : ch - 2);
+    return 0;
+}
+A) G
+B) A
+C) D
+D) Z
+ANS:G
+
+
+Q12.
+#include <stdio.h>
+
+int main() {
+    char ch1 = 127;
+    printf("%d",ch1);
+    
+    char ch2 = 130;
+    printf(" %d",ch2);
+    return 0;
+}
+
+a. 127  -126
+b. 127  130
+c. garbage garbage
+d. Error
+
+ANS:127  -126
+
+Q13.
+#include <stdio.h>
+
+int main() {
+    printf("%d", printf("%d", printf("Hello")) );
+    return 0;
+}
+A) Hello32
+B) Hello21
+C) Hello52
+D) Compilation Error
+ANS:Hello51
+
+Q14.
+What will be the output for the given code  printf("\n The number is %07d",1212);
+a) The number is 0001212
+b) The number is 1212
+c) The number is 00000001212
+d) The number is 1212000
+
+ANS:0001212
+
+Q15. 
+#include <stdio.h>
+int main()
+{
+    int i;
+    i = printf("letsfindcourse");
+    i = printf("%d ", i);
+    printf("%d ", i);
+    return 0;
+}
+A. letsfindcourse 15 3
+B. letsfindcourse 14 2
+C. letsfindcourse 14 3
+D. Compilation Error
+
+ANS:letsfindcourse 14 3
+
+Q16. 
+What is the output of this program?
+
+#include <stdio.h>
+int main()
+{
+    int i;
+    i = 1, 2, 3;     
+    printf("%d", i);
+    return 0;
+}
+A. 1
+B. 2
+C. 3
+D. Invalid Syntax
+
+ANS:1
+
+Q17.
+What is the output of the following code?
+
+int main()
+{
+    int k=1;
+    printf("%d == 1 is" "%s", k, k==1?"TRUE":"FALSE");
+    return 0;
+}
+A. k == 1 is TRUE
+B. 1 == 1 is TRUE
+C. 1 == 1 is FALSE
+D. K == 1 is FALSE
+
+ANS:1 == 1 is TRUE
+
+Q18.
+What is the output of this C code?
+#include<stdio.h>
+int main()
+ {
+     char c = 'A';
+     printf("%d %c", c+32, c+32);
+     return 0;
+}
+65 a
+97 a
+Error
+None of the above
+
+ANS:97 a
+
+Q19.
+#include <stdio.h>
+int main() 
+{ 
+      int k,num=30; 
+      k=(num>5?(num<=10?100:200):500); 
+      printf("%d %d",num,k); 
+      return 0;
+}
+A. 30,100
+B. 200,200
+C. 30,200
+D. None of the above
+
+ANS:30,200
+
+Q20.
+int main() 
+{ 
+      int i = 0, j = 1, k = 2, m; 
+      m = i++ || j++ || k++; 
+      printf("%d %d %d %d", m, i, j, k);
+      return 0; 
+} 
+A. 3 1 2 2
+B. 3 1 1 2
+C. 1 1 2 2
+D. 1 1 2 1
+
+ANS:1 1 2 2
+
+
+
+
+
+
+

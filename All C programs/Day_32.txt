@@ -1,0 +1,98 @@
+Arrays Day 6
+
+Program 1) Write a C program to find and print all the missing elements that are not present in a given array. Given an array of integers, your task is to identify and print all the numbers that are missing within a specified range.
+For example:
+
+given the input array arr = [1, 4, 7, 12, 17] 
+
+Expected output as : 2 3 5 6 8 9 10 11 13 14 15 16
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j;
+    int a[17]={1,4,7,12,17};
+    int t=1;
+    for(i=0;i<17;i++,t++)
+    {
+        int flag=0;
+        for(j=0;j<17;j++)
+        {
+           if(t==a[j])
+           {
+               flag=1;
+               break;
+           }
+        }
+        if(flag==0) printf("%4d",t);
+    }
+    return 0;
+}
+
+--------------------------------------------------------------------
+Program 2) Write a C program that rearranges the elements of a given array by moving all the zeros to the front. The program should take an array as input and swap the positions of non-zero elements with zeros, such that all the zeros appear at the beginning of the array, while maintaining the relative order of non-zero elements.
+For example: 
+given the input array: [1, 0, 2, 0, 4, 5, 0, 3, 0]
+Expected output:
+1 2 4 5 3 0 0 0 0
+------------------------------------------------------------------------
+Program 3)Write a C program to remove all occurrences of a specific element from a given array of integers. The program should display the resulting array after removing the element.
+
+Test Data :
+Input the size of array : 10
+Input 10 elements in the array : 
+3 2 5 6 2 7 9 2 2 1
+
+Input the element that you want to delete: 2
+
+Expected Output : 
+
+The new list is : 3 5 6 7 9 1
+
+----------------------------------------------------------------------
+
+Program 4) Write a C program to insert an element in an array.
+Example
+Input:-
+Input array elements: 10, 20, 30, 40, 50
+Input element to insert: 25
+Input position where to insert: 3
+Output:-
+Elements of array are: 10, 20, 25, 30, 40, 50
+----------------------------------------------------------------------
+5)Write a program in C to merge two arrays of same size sorted in decending order. Go to the editor
+Test Data :
+Input the number of elements to be stored in the first array :3
+Input 3 elements in the array :
+element - 0 : 1
+
+element - 1 : 2
+
+element - 2 : 3
+
+Input the number of elements to be stored in the second array :3
+
+Input 3 elements in the array :
+
+element - 0 : 1
+
+element - 1 : 2
+
+element - 2 : 3
+
+Expected Output :
+
+The merged array in decending order is :
+
+3 3 2 2 1 1
+
+----------------------------------------------------------------------------
+Program 6) Write a program in C to rotate an array by N positions.
+--------
+Sample input:
+The given array is : 0 3 6 9 12 14 18 20 22 25 27
+Enter the position :4
+
+Sample output :
+After rotating from 4th position the array is:12 14 18 20 22 25 27 0 3 6 9

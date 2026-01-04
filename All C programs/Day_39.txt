@@ -1,0 +1,98 @@
+Q1.StringIsPalindromOrNot
+Write a C program to check given String is palindrom or not using function.
+-------
+
+-> create int main() function.
+-> create bool isPalindromString(char str[]) function. this function will check given string is palindrom or not and return (true if the string is a palindrome, false otherwise).
+-> in main function read one string input and call isPalindromString function. and print the result.
+
+Sample input : radar
+Sample output : The string is a palindrome.
+
+Sample input : hello
+Sample output : The string is not a palindrome.
+Sample Input
+madam
+Sample Output
+The string is a palindrome.
+
+ANS1:
+
+
+Q2.SumOfArrayElements
+ Write a C program to calculate the sum of all elements in an integer array using function.
+------
+
+-> create int main() function.
+-> create int arraySum(char str[]) function. this function will take integer array as input in parameter and will return the total sum as result.
+-> in main function read size of array , then based on size create new array and store the values.
+-> call the arraySum function and print the sum which is return by arraySum function.
+
+
+Sample input:
+              Size of the array: 5
+              Array elements: 10 20 30 40 50
+
+
+Sample output: Sum of all elements in the array: 150
+Sample Input
+5
+1
+2
+3
+4
+5
+Sample Output
+Sum of all elements in the array: 15
+
+ANS:
+
+
+Q3.FindLargestElementInArray
+ Write a C program that finds the largest element in an array of integers using function.
+--------
+
+-> create int main() function.
+-> create int largestEle(int arr[]) function.
+-> in main function read size of array and based on size create new array.
+-> store size elements into array and call largestEle function by passing array as input.
+-> largestEle function will perform the operation and will return largest element of array to the main function.
+-> in the main function recive the result and print the output. 
+
+Sample input : n = 7
+               arr[]={1,100,2,3,55,3,2}
+
+Sample output : Largest element of array is : 100
+
+Sample Input
+5
+24
+36
+55
+45
+22
+Sample Output
+Largest element of array is : 55
+
+ANS:
+
+
+Q4.StringContainsOnlyDigitsOr Not
+Write a C program to check if a string contains only digits.
+--------
+
+-> create int main() function.
+-> create bool isContainsDigits(char str[]) function. this function will take string as input and will return (true if String contains only digits otherwise return false).
+-> in main function read String and pass it to isContainsDigits fuction by calling it and print the result.
+
+
+Sample input  : 12345
+Sample output : The string contains only digits.
+
+
+Sample input : 45A7
+Sample output : The string contains non-digit characters.
+Sample Input
+12345
+Sample Output
+The string contains only digits.

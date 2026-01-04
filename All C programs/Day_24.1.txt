@@ -1,0 +1,9 @@
+Automorphic number
+Armstrong number
+prime number
+summi number
+smith number
+natural number
+neon number
+prime number in range
+armstrong number in range

@@ -1,0 +1,54 @@
+
+Q1.SpliteAfterSpace
+Write a program in C to split strings by space into words.
+
+Input :
+	Enter a string : this is a test string
+
+Expected Output :
+	Strings or words after split by space are : 
+this
+is 
+a 
+test 
+string .
+Sample Input
+This is a test String
+Sample Output
+This
+is
+a
+test
+String
+
+ANS:#include<stdio.h>
+int main()
+{
+    char s[100];
+    int i,j;
+    scanf("%[^\n]",s);
+ 
+    for(i=0;s[i]!='\0';i++)
+    {
+            if(s[i]!=32)
+            {
+                printf("%c",s[i]);
+            } 
+            if(s[i]==32) printf("\n");
+    }
+    return 0;
+}
+
+Q2.ReplaceCharacters
+Write a program in C to read a sentence and replace lowercase characters with uppercase.
+
+input :
+-------
+	Enter the string : This Is A Test String.
+Expected Output :
+	The given sentence is   : This Is A Test String.
+	After Case changed the string  is: tHIS iS a tEST sTRING.
+Sample Input
+This Is A Test String
+Sample Output
+tHIS iS a tEST sTRING

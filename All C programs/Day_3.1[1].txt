@@ -1,0 +1,70 @@
+ [Without using ternary and if else]
+Question - 4
+----------------------
+Write a C program to find the max number from given 3 numbers .
+Input as : 
+10 20 30
+Output as : The max number is 30
+
+Input as : 
+10 40 30
+Output as : The max number is 40
+
+Input as : 
+20 20 20
+Output as : All are equal.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n1,n2,n3;
+    printf("Enter any three number:");
+    scanf("%d%d%d",&n1,&n2,&n3);
+    (n1>n2 && n1>n3) && printf("The max number is %d",n1) || (n2>n1 && n2>n3) && printf("The max number is %d",n2) || (n3>n1 && n3>n2) && printf("The max number is %d",n3) || printf("All 	are equal");
+    return 0;
+}
+
+Question - 5
+----------------------
+Write a C program to the number is even or Odd.
+Input as : 
+8
+Output as : Even
+
+Input as : 
+7
+Output as : Odd
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any number:");
+    scanf("%d",&n);
+    n%2==0 && printf("Even") || printf("Odd");
+}
+
+Question - 6
+---------------------
+Write a C program to print the character is upper case or lowercase character.
+Input as : 
+A
+Output as : A is an Upper case character.
+
+Input as : 
+a
+Output as : a is a Lower case character.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    char ch,A,Z,a,z;
+    printf("Enter any character:");
+    scanf("%c",&ch);
+    (ch>='A' && ch<='Z') && printf("%c is an upper case character",ch) || (ch>='a' && ch<='z') && printf("%c is an lower case character",ch) || printf("invalid character");
+    return 0;
+}
+

@@ -1,0 +1,105 @@
+Q1.Hollow X Pattern
+write a c program to print below pattern? (marks 10)
+
+*  *  *  *  *
+*  *     *  *
+*     *     *
+*  *     *  *
+*  *  *  *  *
+Sample Input
+5
+Sample Output
+*  *  *  *  *
+*  *     *  *
+*     *     *
+*  *     *  *
+*  *  *  *  *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    for(i=1;i<=n;i++)
+    {
+        for(j=1;j<=n;j++)
+        {
+            if(i==j || i+j==n+1 || i==1 || i==n ||j==1 ||j==n)
+            printf("%3c",42);
+            else printf("%3c",' ');
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q2.
+Left-Half Diamond Number Pattern
+write a c program to print below pattern? (marks 10)
+
+            1
+         1  2
+      1  2  3
+   1  2  3  4
+1  2  3  4  5
+   1  2  3  4
+      1  2  3
+         1  2
+            1
+Sample Input
+5
+Sample Output
+            1
+         1  2
+      1  2  3
+   1  2  3  4
+1  2  3  4  5
+   1  2  3  4
+      1  2  3
+         1  2
+            1
+
+ANS:
+
+
+Q3.Inverted Full Pyramid Pattern
+write a c program to print below pattern? (marks 10)
+
+1  2  3  4  5  6  7  8  9
+   1  2  3  4  5  6  7
+      1  2  3  4  5  
+          1  2  3
+	     1
+Sample Input
+5
+Sample Output
+
+1  2  3  4  5  6  7  8  9
+   1  2  3  4  5  6  7
+      1  2  3  4  5  
+          1  2  3
+	     1
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    for(i=1;i<=n;i++)
+    {
+        int t=1;
+        for(j=1;j<=n*2-1;j++)
+        {
+            if(i>j || (i+j)>=n*2+1) printf("%3c",' ');
+            else
+            {
+                printf("%3d",t);
+                t++;
+            }
+        }
+        printf("\n");
+    }
+    return 0;
+}

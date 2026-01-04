@@ -1,0 +1,189 @@
+Q1.MaximumElementOfEachRow
+Write a C program to find the maximum element of each row in a 2D array?
+-------------------------------------------------------------------------
+Example :-
+-----------
+Input :-
+---------
+enter row and columns 3 4  
+
+1   2   3   21  
+12  1   65  9  
+1   56  34  2  
+
+Output :-
+----------
+Maximum element of row 1: 21  
+Maximum element of row 2: 65  
+Maximum element of row 3: 56  
+
+Valid Test Cases
+-----------------
+Test-Case-1 :-
+--------------
+Input :-
+---------
+enter row and columns 2 3  
+
+1 2 3  
+4 5 6  
+
+Output :-
+----------
+Maximum element of row 1: 3  
+Maximum element of row 2: 6  
+
+Invalid Test Cases
+-------------------
+Test-Case-2 :-
+--------------
+Input :-
+--------
+enter row and columns -3 4  
+
+Output :-
+---------
+Reason: Number of rows cannot be negative.
+
+Test-Case-3 :-
+--------------
+Input :-
+---------
+enter row and columns 3 -2  
+
+Reason: Number of columns cannot be negative.
+
+Test-Case-4 :-
+--------------
+Input :-
+---------
+enter row and columns 0 0  
+
+Reason: The array size is invalid (no rows and no columns).
+Sample Input
+3
+-2
+Sample Output
+Number of columns cannot be negative.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int nr,nc,r,c,max;
+    scanf("%d%d",&nr,&nc);
+    int a[nr][nc];
+    if(nr>0 && nc>0)
+    {
+        for(r=0;r<nr;r++)
+        {
+            for(c=0;c<nc;c++)
+            {
+                scanf("%d",&a[r][c]);
+            }
+        }
+        for(r=0;r<nr;r++)
+        {
+            max=a[r][0];
+            for(c=0;c<nc;c++)
+            {
+                if(a[r][c]>max)
+                {
+                    max=a[r][c];
+                }
+            }
+            printf("Maximum element of row %d: %d\n",r+1,max);
+        }
+    }
+    else printf("Invalid input. Number of rows and columns must be greater than 0.");
+
+    return 0;
+
+}
+
+Q2.RemoveUniqueElementsTest
+[Title:- Remove Unique Elements]
+---------------------------------
+Write a c program to remove all unique elements from an array and return a new array containing only the duplicate elements.
+
+The program should take an array of integers as input, process it to remove the unique elements, and return a new array with only the elements that occur more than once.
+
+Example :-
+----------
+Input: arr = {1, 2, 3, 1, 1, 1, 2, 4, 5}
+Output: [1, 2, 1, 1, 1, 2]
+
+Test-Cases :-
+-------------
+Test-Case-1 :-
+--------------
+Input :- arr = {1, 2, 3, 1, 1, 1, 2, 4, 5}
+--------
+Output :- 1 2 1 1 1 2
+---------
+Explanation: Only the duplicate elements 1 and 2 are retained in the output array.
+
+Test-Case-2 :-
+--------------
+Input :- arr = {5, 6, 7, 8, 9}
+--------
+Output :- 
+---------
+Explanation :- All elements are unique, so the output is an empty array.
+--------------
+
+Test-Case-3 :-
+--------------
+Input :- arr = {1, 1, 1, 1, 1}
+--------
+Output :- 1 1 1 1 1
+----------
+Explanation :- All elements are duplicates, so the output is the same as the input.
+--------------
+
+Test-Case-4 :-
+--------------
+Input :- arr = {} -> if size of the array is 0
+--------
+Output :- 
+----------
+Explanation :- The input is an empty array, so the output is also an empty array. Would you like me to provide the Java code implementation for this question?
+--------------
+Sample Input
+5
+1
+2
+3
+1
+2
+Sample Output
+1 2 1 2 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j,count;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    for(i=0;i<n;i++)
+    {
+        count=0;
+        for(j=0;j<n;j++)
+        {
+            if(a[i]==a[j])
+            {
+                count++;
+            }
+        }
+        if(count!=1)
+        {
+          printf("%d ",a[i]);
+        }
+    }
+    return 0;
+}

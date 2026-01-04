@@ -1,0 +1,336 @@
+Q1.PrimeFactor
+Write a C program to input a number from user and find Prime factors of the given number using
+loop. 
+
+Input as : 10
+Expected output as :
+Prime factors of 10 : 2 5
+Sample Input
+10
+Sample Output
+Prime factors of 10: 2 5
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    if(n>0)
+    {   printf("Prime factors of %d: ",n);
+        for(i=2;i<=n;i++)
+        {
+            if(n%i==0)
+            {
+                 int count=0;
+                for(j=1;j<=i;j++)
+                {
+                   
+                    if(i%j==0)
+                    {
+                        count++;
+                    }
+                  
+                }
+                  if(count==2)
+                    printf("%d ",i);
+            }
+        }   
+    }
+    else printf("Please Enter Positive Number");
+    return 0;
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int n,i;
+    scanf("%d",&n);
+    if(n>0)
+    {   printf("Prime factors of %d: ",n);
+        for(i=2;i<=n;i++)
+        {
+           if(n%i==0)
+           {
+            printf("%d ",i);
+            n=n/i;
+           } 
+        }   
+    }
+    else printf("Please Enter Positive Number");
+    return 0;
+}
+
+Q2.Write a C program to find all Armstrong numbers between 100 to 999 any number
+A three digit number is called Armstrong number if sum of cube of its digit is equal to number itself.
+E.g.- 153 is an Armstrong number because (1)^3+(5)^3+(3)^3 = 153.
+
+Sample Input
+100
+200
+Sample Output
+Armstrong numbers between 100 and 200: 153
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n1,n2;
+    scanf("%d%d",&n1,&n2);
+    if((n1>99 && n1<1000) && (n2>99 && n2<1000))
+    {
+        printf("Armstrong numbers between %d and %d: ",n1,n2);
+        for(int i=n1; i<=n2; i++)
+        {
+           
+           
+                int cubeSum=0,digits=3,r;
+                int t=i;       
+                while(digits)
+                {
+                    r=t%10;
+                    cubeSum+=r*r*r;
+                    t/=10;
+                    digits--;
+                }
+                if(cubeSum==i)
+                   printf("%d ",cubeSum);
+            
+        }
+    }
+    else
+      printf("Please Enter positive value");
+
+return 0;
+}
+
+Q3.
+Write a C program to add all the digits present in a given number until it became a single digit.
+[if the number is 5678, sum of digit =5+6+7+8=26 , again sum of digit of the sum : 2+6=8] 
+
+Input as : 5678
+
+Ouput as : 8
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,sum,r;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        while(n>9)
+        {
+            for(sum=0;n!=0;n=n/10)
+            {
+                r=n%10;
+                sum=sum+r;
+            }
+            n=sum;
+        }
+printf("Single digit sum: %d",n);
+    
+    }
+    else printf("Please Enter Positive value");
+    return 0;
+}
+
+Q4.palindrome or Not
+[Title:- Armstrong or Not]
+--------------------------
+
+Write a C program to check whether a given integer is a palindrome. A number is considered a palindrome if the reverse of the number is equal to the original number.
+The program should prompt the user to enter an integer, reverse the number, and then compare it to the original number to determine if it is a palindrome.
+
+Valid Test Cases :-
+-------------------
+Test-Case-1 :-
+--------------
+Input: 121
+Output: 121 is a palindrome.
+
+Test-Case-2 :-
+--------------
+Input: 0
+Output: 0 is a palindrome.
+
+Test-Case-3 :-
+---------------
+Input: 12321
+Output: 12321 is a palindrome.
+
+Test-Case-4 :-
+--------------
+Input: 12345
+Output: 12345 is not a palindrome.
+
+Sample Input
+121
+Sample Output
+121 is a palindrome.
+
+Ans:
+#include<stdio.h>
+int main()
+{
+    int n,rev=0,r;
+    scanf("%d",&n);
+    int t=n;
+    for( ; t!=0 ; )
+    {
+
+        r=t%10;
+        rev=rev*10+r;
+        t=t/10;
+    }
+    if(rev==n) printf("%d is a palindrome.",n);
+    else printf("%d is not a palindrome.",n);
+
+    return 0;
+
+}
+
+Q5.UniqueNumber
+Write a C program to print all the unique digits present in a given number.
+
+Input as : 112334
+
+Output as: 2 4
+Sample Input
+112334
+Sample Output
+Unique digits: 2 4
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+   
+    if(n>0)
+    {
+        printf("Unique digits: ");
+        for(int i=0;i<=9;i++)
+        {
+             int t=n;
+            int count=0;
+            while(t!=0)
+            {
+                 if(t%10==i)
+                    {
+                     count++;
+                    }
+                 t=t/10;
+            }
+            if(count==1) printf("%d ",i);
+           
+        }
+    }
+    else printf("Please Enter Positive values");
+    return 0;
+}
+
+6.FibonacciSeries
+Write a C program to print Fibonacci series up to n terms.
+
+ Input :
+	Enter a number : 5
+Expected Output :
+0 1 1 2 3 
+Sample Input
+5
+Sample Output
+0 1 1 2 3
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,f1=0,f2=1,f3;
+    scanf("%d",&n);
+    if(n>0)
+    {
+      for(i=1;i<=n;i++)
+      {
+        printf("%d",f1);
+        f3=f1+f2;
+        f1=f2;
+        f2=f3;
+      }
+    }
+    else printf("Please enter + value");
+    return 0;
+}
+
+Q7.Prime Number
+[Title:- Prime Number Check]
+----------------------------
+
+(USING FOR LOOP)
+Write a C program to check whether a given number is a prime number or not.
+
+Test-Cases-1 :- Valid Prime Number
+---------------
+Input :-
+--------
+Enter a number: 7
+
+Expected Output :-
+-------------------
+7 is a prime number.
+
+Explanation :- 7 is divisible only by 1 and itself, making it a prime number.
+--------------
+
+Test-Cases-2 :- Invalid (Non-Prime) Number
+---------------
+Input :-
+---------
+Enter a number: 10
+
+Expected Output :-
+------------------
+10 is not a prime number.
+
+Explanation :- 10 is divisible by 1, 2, 5, and 10, so it is not a prime number.
+--------------
+
+Test-Cases-3 :- Invalid Input (Negative Number)
+---------------
+Input :-
+--------
+Enter a number: -5/0
+
+Expected Output :-
+------------------
+Invalid input. Enter a positive integer.
+Sample Input
+7
+Sample Output
+7 is a prime number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,count=0;
+    scanf("%d",&n);
+    if(n>0)
+    {
+      for(i=1;i<=n;i++)
+      {
+        if(n%i==0)
+        {
+            count++;
+        }
+      }
+      if(count==2) printf("%d is a prime number.",n);
+      else printf("%d is not a prime number.",n);
+      
+    }
+    else printf("Invalid input. Enter a positive integer.");
+    return 0;
+}

@@ -1,0 +1,489 @@
+Q1.
+  * * * * * 
+  * * * * * 
+  * * * * * 
+  * * * * * 
+  * * * * * 
+ANS:
+
+#include<stdio.h>
+int main()
+{
+    int i,j,nr,nc;
+    printf("Enter number of rows and columns:");
+    scanf("%d%d",&nr,&nc);
+    for(i=1;i<=nr;i++)
+    {
+        for(j=1;j<=nc;j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q2.
+  *
+  * *
+  * * *
+  * * * *
+  * * * * *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j,nr,nc;
+    printf("Enter number of rows and columns:");
+    scanf("%d%d",&nr,&nc);
+    for(i=1;i<=nr;i++)
+    {
+        for(j=1;j<=i;j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q3.
+  * * * * *
+  * * * *
+  * * *
+  * *
+  *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j;
+  
+    for(i=1;i<=5;i++)
+    {
+        for(j=i;5>=j;j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q4.
+*
+* *
+* * *
+* * * *
+* * * * *
+* * * * 
+* * *
+* *
+*
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j;
+    for(i=1;i<=5;i++)
+    {
+        for(j=1;j<=i;j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+     for(i=1;i<=5;i++)
+    {
+        for(j=i;5>j;j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q5.
+       *
+      **
+     ***
+    ****
+   *****
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j;
+      for(i=1;i<=5;i++)
+    {
+        for(j=i;5>=j;j++)
+        {
+            printf(" ");
+        }
+         for(j=1;j<=i;j++)
+        {
+            printf("*");
+        }
+            printf("\n");
+    }
+  
+    return 0;
+}
+
+Q6.
+*****
+ ****
+  ***
+   **
+    *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j;
+    for(i=1;i<=5;i++)
+    {
+        for(j=1;j<=i;j++)
+        {
+            printf(" ");
+        }
+                for(j=i;5>=j;j++)
+                {
+                  printf("*");  
+                }
+          
+        printf("\n");
+    }
+    return 0;
+}
+
+Q7. 
+       *
+      **
+     ***
+    ****
+   *****
+    ****
+     ***
+      **
+       *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,j;
+      for(i=1;i<=5;i++)
+    {
+        for(j=i;5>=j;j++)
+        {
+            printf(" ");
+        }
+         for(j=1;j<=i;j++)
+        {
+            printf("*");
+        }
+            printf("\n");
+    }
+    for(i=1;i<=5;i++)
+    {
+        for(j=1;j<=i+1;j++)
+        {
+            printf(" ");
+        }
+                for(j=i;5>j;j++)
+                {
+                  printf("*");  
+                }
+          
+        printf("\n");
+    }
+  
+    return 0;
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int i,j,n;
+    printf("Enter the number:");
+    scanf("%d",&n);
+      for(i=1;i<=n;i++)
+    {
+        for(j=i;n>=j;j++)
+        {
+            printf(" ");
+        }
+         for(j=1;j<=i;j++)
+        {
+            printf("*");
+        }
+            printf("\n");
+    }
+    for(i=1;i<=n;i++)
+    {
+        for(j=1;j<=i+1;j++)
+        {
+            printf(" ");
+        }
+                for(j=i;n>j;j++)
+                {
+                  printf("*");  
+                }
+          
+        printf("\n");
+    }
+  
+    return 0;
+}
+
+Q8.
+      *
+     ***
+    *****
+   *******
+  *********
+
+
+
+
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                         6-8 pm
+Pattern 1.
+Write C program to given pattern.
+1  1  1  1  1
+2  2  2  2  2
+3  3  3  3  3 
+4  4  4  4  4
+5  5  5  5  5
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=1;j<=n;j++)
+        {
+            printf("%d ",i);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Pattern 2
+ Write C program to given pattern.
+--------
+
+5  4  3  2  1
+5  4  3  2  1
+5  4  3  2  1
+5  4  3  2  1
+5  4  3  2  1
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        int a=5;
+        for(int j=1;j<=n;j++)
+        {
+            printf("%d ",a--);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+Pattern 3
+Write C program to given pattern.
+--------
+
+1   2   3   4   5
+6   7   8   9   10
+11  12  13  14  15
+16  17  18  19  20
+21  22  23  24  25
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int a=1;
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=1;j<=n;j++)
+        {
+            printf("%d ",a++);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+Pattern 4
+Write C program to given pattern.
+--------
+
+1  2  3  4  5
+2  3  4  5  6
+3  4  5  6  7
+4  5  6  7  8
+5  6  7  8  9
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        int t = i;
+        for(int j=1;j<=n;j++)
+        {
+            printf("%d ",t++);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Pattern 5
+ Write C program to given pattern.
+--------
+
+1   2   3   4   5  
+2   4   6   8   10
+3   6   9   12  15
+4   8   12  16  20
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        int t=i;
+        for(int j=1;j<=n;j++)
+        {
+            printf("%d ",t*j);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Pattern 6
+Write C program to given pattern.
+--------
+
+1  1  1  2  1  3
+2  1  2  2  2  3
+3  1  3  2  3  3 
+4  1  4  2  4  3
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    for(int i=1;i<=4;i++)
+    {
+        for(int j=1;j<=6;j++)
+        {
+            int a=1;
+            if(j%2!=0) printf("%d ",i);
+            else printf("%d ",a*j/2);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+Pattern 7
+Write C program to given pattern.
+--------
+
+1    2    3     4    5
+10   9    8     7    6
+11  12    13    14   15
+20  19    18    17   16
+
+
+Pattern 8
+ Write C program to given pattern.
+--------
+
+1   6   11   16  
+2   7   12   17
+3   8   13   18
+4   9   14   19
+5   10  15   20
+
+
+Pattern 9
+Write C program to given pattern.
+--------
+
+A  B  C  D  
+B  C  D  E
+C  D  E  F
+D  E  F  G
+
+
+
+Pattern 10
+Write C program to given pattern.
+--------
+
+A  E  I  M
+B  F  J  N
+C  G  K  O
+D  H  L  P

@@ -1,0 +1,164 @@
+Q1.PrintFirstNNaturalNumberAndSum
+Write a C program to calculate the sum of the first N natural numbers using a for loop.
+input :
+	Enter a number: 5
+output :
+	The sum of the first 5 natural numbers is: 15
+Sample Input
+5
+Sample Output
+The sum of the first 5 natural numbers is: 15
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,sum=0;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        for(i=1;i<=n;i++)
+        {
+            sum=sum+i;
+        }
+        printf("The sum of the first %d natural numbers is: %d",n,sum);
+    }
+    else printf("Negative value not Allowed");
+
+    return 0;
+
+}
+
+Q2.
+PrintDivisors
+Write a C program to print all divisors of a given number n using a for loop.
+Input:
+	Enter a number: 12
+Output:
+	The divisors of 12 are: 1 2 3 4 6 12
+Sample Input
+6
+Sample Output
+The divisors of 6 are: 1 2 3 6
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        printf("The divisors of %d are: ",n);
+        for(i=1;i<=n;i++)
+        {
+            if(n%i==0) printf("%d ",i); 
+        }
+    }
+    else printf("Negative value not allowed");
+    return 0;
+}
+
+Q3.PrintNumberUptoGivenN
+Write a C program to print all the numbers from 1 to a given number N using a for loop.
+input :
+	Enter a number: 5
+output :
+	1 2 3 4 5
+Sample Input
+5
+Sample Output
+1 2 3 4 5
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        for(i=1;i<=n;i++)
+        {
+            printf("%d ",i);
+        }        
+    }
+    else printf("Negative value not Allowed");
+    return 0;
+}
+
+Q4.GreatestCommonDivisor
+Write a C program to find the Greatest Common Divisor (GCD) of two numbers using a for loop.
+
+Input:
+	Enter two numbers: 12 18
+Output:
+	The GCD of 12 and 18 is: 6
+Sample Input
+12 18
+Sample Output
+The GCD of 12 and 18 is: 6
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n1,n2,i,q1,q2,gcd=0;
+    scanf("%d%d",&n1,&n2);
+    if(n1>0 && n2>0)
+    {
+        for(i=1 ; i<=n1 && i<=n2 ; i++)
+        {
+            if(n1%i==0 && n2%i==0)
+            gcd=i;
+        }
+        printf("The GCD of %d and %d is: %d",n1,n2,gcd);
+      
+    }
+    else printf("Negative value not allowed");
+    return 0;
+}
+
+Q5.PrintTable
+Write a C program to display the multiplication table of a number N using a for loop.
+Input:
+	Enter a number: 4
+Output:
+4 x 1 = 4
+4 x 2 = 8
+4 x 3 = 12
+.
+.
+.
+4 x 9 = 36
+4 x 10 = 40
+Sample Input
+2
+Sample Output
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+2 x 5 = 10
+2 x 6 = 12
+2 x 7 = 14
+2 x 8 = 16
+2 x 9 = 18
+2 x 10 = 20
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        for(i=1;i<=10;i++)
+        {
+            printf("%d x %d = %d\n",n,i,n*i);
+        }  
+    }
+    else printf("Negative value not allowed");
+    return 0;
+}

@@ -1,0 +1,182 @@
+Ques - 1
+----------------
+You are tasked with creating a C program to calculate the profit and loss for a given transaction using the following formulas. Take the cost price and selling price from the user by using scanf().
+
+Profit (P) = Selling Price (SP) - Cost Price (CP)
+Loss (L) = Cost Price (CP) - Selling Price (SP)
+Profit Percentage (PP) = (Profit / Cost Price) * 100
+Loss Percentage (LP) = (Loss / Cost Price) * 100
+Write a C program that prompts the user for the Cost Price (CP) and the Selling Price (SP) of an item. Calculate and display the profit or loss, as well as the corresponding profit percentage or loss percentage based on the provided formulas.
+
+Your program should:
+
+Prompt the user to enter the Cost Price (CP) and Selling Price (SP) as input.
+
+Calculate the profit (P) or loss (L) based on the given formulas.
+
+Calculate the profit percentage (PP) or loss percentage (LP) based on the given formulas.
+
+Display the calculated profit or loss, as well as the profit percentage or loss percentage.
+
+Your output should be formatted as follows:
+
+Cost Price: [CP]
+Selling Price: [SP]
+Profit/Loss: [P/L]
+Profit Percentage: [PP]%
+Loss Percentage: [LP]%
+
+
+Sample Output :
+--------------------
+Cost Price: 1500
+Selling Price: 1800
+Profit/Loss: [calculatedProfitOrLoss]
+Profit Percentage: [calculatedProfitPercentage]%
+Loss Percentage: [calculatedLossPercentage]%
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int p,l,cp,sp,pp,lp;
+    printf("Enter the cost price :");
+    scanf("%d",&cp);
+    printf("Enter the selling price :");
+    scanf("%d",&sp);
+    p=sp-cp;
+    l=cp-sp;
+    pp=(p/cp)*100;
+    lp=(l/cp)*100;
+    printf("prifit=%d\n",p);
+    printf("loss=%d\n",l);
+    printf("profit percentage=%.2f%c\n",(float)pp,'%');
+    printf("loss percentage=%.2f%c",(float)lp,'%');
+    return 0;
+    
+}
+
+
+Ques - 2
+--------------------
+
+Develop below scenario program and take all the input from the user by using scanf.
+
+Title: "Tasty Treats Cafe: Bill Calculator"
+
+Introduction:
+Welcome to Tasty Treats Cafe! We provide a delightful selection of beverages and snacks to satisfy your cravings. Today, you are our esteemed customer, and we are eager to serve you! Let's calculate your bill based on your preferences.
+
+Question:
+How many cups of tea, cups of coffee, and biscuits would you like to order?
+
+Instructions:
+
+Each cup of tea costs ₹15, each cup of coffee costs ₹25, and each biscuit costs ₹10.
+Please provide the quantity for each item you wish to order.
+Example:
+Customer: "I'd like to have 2 cups of tea, 1 cup of coffee, and 3 biscuits, please."
+
+Bill Calculation:
+
+2 cups of tea × ₹15 = ₹30
+1 cup of coffee × ₹25 = ₹25
+3 biscuits × ₹10 = ₹30
+Total Bill:
+₹30 (Tea) + ₹25 (Coffee) + ₹30 (Biscuits) = ₹85
+
+Input as :
+-------------
+Welcome to Tasty Treats Cafe!
+How many cups of tea would you like to order? : 2
+How many cups of coffee would you like to order? : 1
+How many biscuits would you like to order? : 3
+
+Output as :
+-----------------
+2 cups of tea
+1 cup of coffee
+3 biscuits
+Total Bill Amount: ₹85
+Thank you for choosing Tasty Treats Cafe! Please let us know your order, and we will be more than happy to serve you.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int tea,coffee,biscuits,total;
+    printf("How many cups of tea would you like to order? : ");
+    scanf("%d",&tea);
+    printf("How many cups of coffee would you like to order? :");
+    scanf("%d",&coffee);
+    printf("How many biscuits would you like to order? : ");
+    scanf("%d",&biscuits);
+    tea=tea*15;
+    coffee=coffee*25;
+    biscuits=biscuits*10;
+    total=tea+coffee+biscuits;
+    printf("%d cup of tea\n%d cup of coffee\n%d biscuits\ntotal bill amount:Rs.%d",tea,coffee,biscuits,total);
+    return 0;
+    
+}
+
+
+Ques - 3
+-----------------
+Write a program that takes the total bill amount and the number of people from the user. Calculate and print the amount each person needs to pay, assuming an equal split of the bill.
+
+Input :
+-------
+total bill( in float) ->1200.00
+number of people(in int)-> 5
+
+Output :
+--------
+amount each person needs to pay ->240
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int tb,nop;
+    printf("Enter total bill:");
+    scanf("%d",&tb);
+    printf("Enter number of people:");
+    scanf("%d",&nop);
+    printf("amount each person needy to pay:%.2f",(float)tb/nop);
+    return 0;
+}
+
+
+Ques - 4
+-----------------
+Create a program that takes the principal amount, interest rate, and time in years from the user and calculates the simple interest. Print the result with appropriate messages.
+Simple Interest = Principal * Rate * Time​ / 100
+
+Input :
+-------
+principal amount: 4000
+
+interest rate (in percentage): 5
+
+time in years: 3
+
+Output :
+--------
+Simple Interest is: 600.00
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int pa,ir,t,si;
+    printf("Enter principal amount:");
+    scanf("%d",&pa);
+    printf("Enter interest rate:");
+    scanf("%d",&ir);
+    printf("Enter time in year:");
+    scanf("%d",&t);
+    si=pa*ir*t/100;
+    printf("simple interest is:%.2f",(float)si);
+    return 0;
+}

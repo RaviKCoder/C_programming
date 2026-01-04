@@ -1,0 +1,287 @@
+Q1.PrimeNumber
+ Write a program in C to check whether a number is a prime number or not by using the function.
+-------
+
+-> create int main() function.
+-> create bool isPrime(int n) function.
+-> in main function read one number and call isPrime(int n) function. here isPrime(int n) function will perform the operation and will return true or false to the main function.
+-> in main function catch the boolean result and according that print the proper message.
+
+Sample input : Input a positive number : 5
+
+Sample output : The number 5 is a prime number.
+Sample Input
+5
+Sample Output
+The number 5 is a prime number.
+
+ANS:
+#include<stdio.h>
+#include<stdbool.h>
+
+bool isPrime(n)
+{
+    if(n>0)
+    {
+    int count=0;
+    for(int i=1;i<=n;i++)
+    {
+        if(n%i==0) count++;
+    }
+    if(count==2)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+    }
+    else printf("Negative value not allowed.");
+    exit(0);
+}
+
+int main()
+{
+  int n;
+  scanf("%d",&n);
+  int result=isPrime(n);
+  if(result)
+  {
+     printf("The number %d is a prime number.",n); 
+  }
+  else{
+    printf("The number %d is not a prime number.",n);
+  } 
+}
+
+Q2.FindLengthOfTheString
+Write a function to find the length of a given string (excluding the null character).
+-------
+
+-> create int main() function
+-> create int getLength(char str[]) function. this function will return length of string
+-> in main function read String and call the getLength fuction and print the output.
+
+Sample input : Hello
+Sample output: Length of the string: 5
+
+
+Sample input : ThisIsALongString
+Sample output: Length of the string: 17
+Sample Input
+NareshIT
+Sample Output
+Length of the string: 8
+
+ANS:
+#include<stdio.h>
+
+int getLength()
+{
+    char s[100];
+    scanf("%[^\n]",s);
+
+    int length=0;
+    for(int i=0;s[i]!='\0';i++)
+    {
+        length++;
+    }
+    return length;
+}
+
+int main()
+{
+    int result=getLength();
+    printf("Length of the string: %d",result);
+}
+
+
+Q3.Program Questions
+FindBiggestBetweenThree
+Write a C program to find the biggest number between three number using the function.
+-------
+
+-> create int main() function.
+-> create int biggestNumber(int a, int b, int c) function.
+-> in main function read three numbers as input and call biggestNumber(int a, int b, int c) function. here biggestNumber(int a, int b, int c) function will perform the operation and will return biggest number as result to the main function.
+-> in main function catch the biggest number which is return by biggestNumber(int a, int b, int c) function print the result.
+
+
+Sample input : Input three positive number : 13 31 19
+
+Sample output : The biggest number is 31.
+Sample Input
+5
+4
+6
+Sample Output
+The biggest number is 6.
+
+ANS:
+#include<stdio.h>
+int biggestNumber(int n1,int n2, int n3)
+{
+    int gretestNumber=n1;
+    if(n2>gretestNumber)
+    {
+           return n2;
+    }
+    else if (n3>gretestNumber)
+    {
+        return n3;
+    }
+    else 
+    {
+        return gretestNumber;
+    }
+}
+int main()
+{
+    int n1,n2,n3;
+    scanf("%d%d%d",&n1,&n2,&n3);
+    int result=biggestNumber(n1,n2,n3);
+    printf("The biggest number is %d.",result);
+    return 0;
+}
+
+
+
+Q4.Program Questions
+OddEven
+ Write a program in C to check if a given number is even or odd using the function.
+-------
+
+-> create int main() function.
+-> create bool isEvenOrOdd(int n) function.
+-> in main function read one number and call isEvenOrOdd(int n) function. here isEvenOrOdd(int n) function will perform the operation and will return true or false to the main function.
+-> in main function catch the boolean result and according that print the proper message.
+
+Sample input : Input any number : 5
+
+Sample output : The entered number is odd. 
+Sample Input
+4
+Sample Output
+The entered number is even.
+
+ANS:
+#include<stdio.h>
+#include<stdbool.h>
+bool isEvenOrOdd(int n)
+{
+    if(n>0)
+    {
+        if(n%2==0) return true;
+        else 
+        return false;
+    }
+    else printf("Negative value not allowed. ");
+    exit(0);
+
+}
+
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int result=isEvenOrOdd(n);
+    if(result)
+    {
+        printf("The entered number is even.");
+    }
+    else printf("The entered number is odd.");
+
+    return 0;
+}
+
+Q5.Program Questions
+FindSquare
+Write a program in C to find the square of any number using the function.
+-------
+
+-> create int main() function.
+-> create int square(int n) function.
+-> in main function read one number and call square(int n) function. here square(int n) function will perform the operation and will return the square of given number as result to the main function.
+-> in main function catch the square of number which is calculate and return by square(int n) fuction and print it.
+ 
+Sample input : Input any number for square : 20
+
+Sample output : The square of 20 is : 400
+Sample Input
+5
+Sample Output
+The square of 5 is : 25
+
+ANS:
+#include<stdio.h>
+
+int squareOfNumber(int n)
+{
+    if(n>0)
+    {
+        int square=n*n;
+        return square;
+    }
+    else printf("Negative value not allowed.");
+    exit(0);
+
+}
+
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int result=squareOfNumber(n);
+    printf("The square of %d is : %d",n,result);
+}
+
+Q6.LeapYear
+Write a C program to check if a given year is a leap year or not using function.
+------
+
+-> create int main() function
+-> create bool isLeapYear(int year) function. this function will take year as parameter suppied by main function and will check the year is leap year or not. if year is leap then return true otherwise false.
+
+Sample input : Enter a year: 2024
+
+Sample output : 2024 is a leap year.
+Sample Input
+2024
+Sample Output
+2024 is a leap year.
+
+ANS:
+#include<stdio.h>
+#include<stdbool.h>
+bool isLeapYear(int year)
+{
+    if(year<0)
+    {
+      printf("Negative value not allowed.") ;
+      exit(0); 
+    }
+    if((year%4==0 && year%100!=0) || year%400==0 )
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+int main()
+{
+    int year;
+    scanf("%d",&year);
+    int result=isLeapYear(year);
+    if(result)
+    {
+         printf("%d is a leap year.",year);
+    }
+    else{
+        printf("%d is not a leap year.",year);
+    }
+    return 0;
+}

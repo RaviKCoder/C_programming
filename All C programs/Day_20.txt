@@ -1,0 +1,140 @@
+Q1.AdamNumber
+If a number when reversed, the square of the number and the square of the reversed number should be number which are reverse to each other, is Adam number.
+Example: 
+Input: 12
+12 ^ 2 = 144
+21 ^ 2 = 441
+The reverse of 144 is equal to 441 and reverse of 441 is equal to 144 so., 12 is an Adam number.
+11, 12, 13, 21, 22, 31, 101, 102, 103, 111, 112, 113, 121 ... are Adam numbers.
+Sample Input
+12
+Sample Output
+12 is an Adam number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int t=n;
+    if(t>0)//12
+    {
+      int trev=0,r1;
+      for( ; t!=0 ; t/=10)
+      {
+          r1=t%10;
+          trev=trev*10+r1;//21
+      }
+      int on,rn;
+      on=n*n;//144
+      rn=trev*trev;//441
+      int r2,mrev=0;
+      for( ; rn!=0 ; rn/=10)
+      {
+        r2=rn%10;
+        mrev=mrev*10+r2;//144
+      }
+      if(on==mrev) printf("%d is an Adam number.",n);
+      else printf("%d is not an Adam number.",n);
+      
+    }
+    else printf("Enter Positive value only...");
+    return 0;
+}
+
+Q2.AlternateDigitSum
+Write a C program to find the alternate digit sum is same or not.
+
+Example-1 as: 12345
+
+1+3+5=9
+2+4=6
+
+Output as: Alternate digit sum is not same.
+
+Example-2 as: 12122
+1+1+2=4
+2+2=4
+
+Output as : Alternate digit sum is same.
+Sample Input
+12122
+Sample Output
+Alternate digit sum is same.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        int r1,sum1=0,r2,sum2=0;
+        for(  ; n!=0 ; n/=10)
+        {
+             r1=n%10;
+             sum1=sum1+r1;
+             n=n/10;
+             r2=n%10;
+             sum2=sum2+r2;
+        }
+        if(sum1==sum2) printf("Alternate digit sum is same.");
+        else printf("Alternate digit sum is not same.");
+       
+
+    }
+    else printf("Invalid Number");
+    return 0;
+}
+
+Q3.PrimeNumbersInRange
+Write a C program to find and print all Prime numbers within a given range of two integers, N1 and N2 and count.
+The program should read N1 and N2 from the user and display all Prime numbers in this range. 
+
+Sample input : 
+	Enter first number : 20
+	Enter second number : 10
+Sample output :  11  13  17  19 and count is 4 
+
+Sample Input
+10 20
+Sample Output
+Prime numbers in the range are: 11 13 17 19 and count is 4
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n1,n2,i,j,sum=0,temp;
+    scanf("%d%d",&n1,&n2);
+    printf("Prime numbers in the range are: ");
+    if(n1>n2)
+    {
+        temp=n1;
+        n1=n2;
+        n2=temp;
+    }
+    for(i=n1 ; i<=n2 ;i++)
+    {
+         int factor=0;
+        for(j=1 ; j<=i ; j++)
+        {
+           
+            if(i%j==0)
+            {
+                factor++;
+            } 
+        }
+        if(factor==2)
+             {
+              printf("%d ",i);
+               sum++;
+             }
+      
+    }
+    printf("and count is %d",sum);
+
+    return 0;
+}

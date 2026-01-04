@@ -1,0 +1,192 @@
+Q1.
+* * * * * * * * *
+  * * * * * * *
+    * * * * *
+      * * *
+        * 
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any number:");
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=2;j<=i;j++)
+        {
+          printf("%3c",' '); 
+        }
+        for(int k=i;5>=k;k++)
+        {
+            printf("%3c",42);
+        }
+        for(int l=i;l<=4;l++)
+        {
+            printf("%3c",42);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any number:");
+    scanf("%d",&n);
+    int t=9;
+    for(int i=1;i<=n;i++,t-=2)
+    {
+        for(int j=2;j<=i;j++)
+        {
+          printf("%3c",' '); 
+        }
+        for(int k=1;k<=t;k++)
+        {
+            printf("%3c",42);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q2.
+        *
+      * * *
+    * * * * *
+  * * * * * * *
+* * * * * * * * *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any number:");
+    scanf("%d",&n);
+    int t=1;
+    for(int i=1;i<=n;i++,t+=2)
+    {
+        for(int j=i;j<=4;j++)
+        {
+            printf("%3c",' ');
+        }
+     
+        for(int k=1;k<=t;k++)
+        {
+            printf("%3c",42);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+Q3.
+
+*   * * *
+*   *
+* * * * *
+    *   *
+* * *   *    
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any number:");
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++)
+    {
+        for(int j=1;j<=n;j++)
+        {
+            if(i==(n/2)+1 || j==(n/2)+1 || (i==1 && j>(n/2)+1) || (j==n && i>(n/2)+1) || (i==n && j<(n/2)+1) || (j==1 && i<(n/2)+1))  printf("%2c",42);
+            else printf("%2c",' ');
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+
+
+
+
+
+
+Q4.
+
+        *
+      * * * 
+    * * * * * 
+  * * * * * * *
+* * * * * * * * *
+  * * * * * * *
+    * * * * *
+      * * *
+        *
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    printf("Enter any number:");
+    scanf("%d",&n);
+    int t=1;
+    for(int i=1;i<=n;i++,t+=2)
+    {
+        for(int j=i;j<=4;j++)
+        {
+            printf("%3c",' ');
+        }
+     
+        for(int k=1;k<=t;k++)
+        {
+            printf("%3c",42);
+        }
+        printf("\n");
+    }
+    int t1=7;
+    for(int l=1;l<=4;l++,t1-=2)
+    {
+        for(int m=1;m<=l;m++)
+        {
+            printf("%3c",' ');
+        }
+        for(int n=1;n<=t1;n++)
+        {
+            printf("%3c",42);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

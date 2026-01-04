@@ -1,0 +1,314 @@
+Q1.MarriageEligibility
+Write a C program to determine whether a person is eligible to get married in India or not, based on their age, gender, and nationality.
+	
+	-->The program should read three inputs from the user:
+
+	1. Age of the person
+	2. Gender of the person (Male/Female)
+	3. Nationality of the person (for Indian 'i' or 'I')
+	
+	-->The program should first check the nationality of the person. If the person is not an Indian citizen, the program should print "You are not an Indian citizen, cannot get married in India"
+
+	-->If the person is an Indian citizen, the program should then check their age and gender to determine if they are eligible to get married.
+
+	- If the person is a male, they must be at least 21 years old to get married.
+	- If the person is a female, they must be at least 18 years old to get married.
+	
+	-->Eligible to get married in India" if the person meets all the criteria (age, gender, and nationality)
+- "Not eligible to get married in India" if the person does not meet the age or gender criteria
+
+case 1:
+	
+input :
+	Enter your age: 28
+	Enter your gender (M/F): m
+	Enter your nationality (i or I  for Indian): I
+output:
+	Eligible to get married in India
+
+case 2:
+
+input :
+	Enter your age: 28
+	Enter your gender (M/F): m
+	Enter your nationality (i or I  for Indian): c
+output:
+	You are not an Indian citizen
+
+
+Sample Input
+26
+F
+i
+Sample Output
+Eligible to get married in India
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int age;
+    char g,n;
+    scanf("%d %c %c",&age,&g,&n);
+    if(age>0)
+    {
+    if(n=='i' || n=='I')
+    {
+        if(g=='m' || g=='M' ||g=='f' || g=='F')
+        {
+        if((age>=21 && g=='m' ||g=='M') || (age>=18 &&  g=='F'))
+        {
+            printf("Eligible to get married in India");
+        }
+        else{
+            printf("Not eligible to get married in India");
+            }
+        }
+    }
+    else
+    {
+        printf("You are not an Indian citizen");
+    }
+}
+else
+printf("Age can't be Negative");
+ 
+return 0;
+}
+
+Test case1
+Input:
+26 F i
+
+Expected Output:
+Eligible to get married in India
+Output:
+Eligible to get married in India
+
+Test case2
+Input:
+
+Expected Output:
+Eligible to get married in India
+Output:
+Eligible to get married in India
+
+Test case3
+Input:
+18 m I
+
+Expected Output:
+Not eligible to get married in India
+Output:
+Not eligible to get married in India
+
+Test case4
+Input:
+18 m A
+
+Expected Output:
+You are not an Indian citizen
+Output:
+You are not an Indian citizen
+
+Test case5
+Input:
+-4 m A
+
+Expected Output:
+Age can't be Negative
+Output:
+Age can't be Negative
+
+Q2.PreviousAndNextMutliplication
+Write a C program to find the previous multiple & next multiple of 100 of a given three digit number using if-else. 
+if the number is not 3 digit print invalid massage.
+
+Case 1:
+
+Sample input  : 234
+
+Sample output : Previous multiple : 200
+		next multiple : 300
+
+Case 2:
+
+Sample input  : 23
+
+Sample output : Invalid Input
+
+case 3:
+
+Sample input : 1234
+Sample output : Invalid Input
+
+case 4:
+
+Sample input  : -567
+
+Sample output : Invalid Input
+Sample Input
+234
+Sample Output
+Previous multiple : 200
+Next multiple : 300
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    if(n>0)
+    {
+    if(n>=100 && n<=999)
+    {
+       n=(n/100)*100;
+       printf("Previous multiple : %d\n",n);
+       n=(n/100+1)*100;
+       printf("Next multiple : %d",n);
+    }
+    else{
+        printf("Invalid Input");
+    }
+
+    }
+    else{
+        printf("Negative Value Not Allowed");
+    }
+    return 0;
+}
+Test case1
+Input:
+234
+
+Expected Output:
+Previous multiple : 200
+Next multiple : 300
+
+Test case2
+Input:
+566
+
+Expected Output:
+Previous multiple : 500
+Next multiple : 600
+
+Test case3
+Input:
+-567
+
+Expected Output:
+Negative Value Not Allowed
+
+Test case4
+Input:
+67
+
+Expected Output:
+Invalid Input
+
+
+Q3.PercentageAndGradeFinder
+Write a C program to input marks of five subjects Physics, Chemistry, Biology, Mathematics and Computer. Calculate percentage and grade according to following:
+--------
+
+Percentage >= 90% : Grade A
+
+Percentage >= 80% : Grade B
+
+Percentage >= 70% : Grade C
+
+Percentage >= 60% : Grade D
+
+Percentage >= 40% : Grade E
+
+Percentage < 40% : Grade F
+Sample Input
+95
+92
+96
+94
+93
+Sample Output
+Total Marks: 470
+Percentage: 94.00%
+Grade: A
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int s1,s2,s3,s4,s5,Total;
+    float per;
+    scanf("%d%d%d%d%d",&s1,&s2,&s3,&s4,&s5);
+    Total=s1+s2+s3+s4+s5;
+    per=(float)Total/5;
+    if(per>89 && per<=100)
+    {
+        printf("Total Marks: %d",Total);
+        printf("\nPercentage: %.2f%%",per);
+        printf("\nGrade: A");
+    }
+    else if(per>79 && per<=89)
+    {
+        printf("Total Marks: %d",Total);
+        printf("\nPercentage: %.2f%%",per);
+        printf("\nGrade: B"); 
+    }
+    else if(per>69 && per<=79)
+    {
+        printf("Total Marks: %d",Total);
+        printf("\nPercentage: %.2f%%",per);
+        printf("\nGrade: C"); 
+    }
+     else if(per>59 && per<=69)
+    {
+        printf("Total Marks: %d",Total);
+        printf("\nPercentage: %.2f%%",per);
+        printf("\nGrade: D"); 
+    }
+      else if(per>39 && per<=59)
+    {
+        printf("Total Marks: %d",Total);
+        printf("\nPercentage: %.2f%%",per);
+        printf("\nGrade: E"); 
+    }
+    else{
+         printf("Total Marks: %d",Total);
+        printf("\nPercentage: %.2f%%",per);
+        printf("\nGrade: F"); 
+    }
+
+}
+Test case1
+Input:
+95 92 96 94 93
+
+Expected Output:
+Total Marks: 470
+Percentage: 94.00%
+Grade: A
+
+Test case2
+Input:
+45 48 42 47 44
+
+Expected Output:
+Total Marks: 226
+Percentage: 45.20%
+Grade: E
+
+Test case3
+Input:
+45 48 42 47 44
+
+Expected Output:
+Total Marks: 226
+Percentage: 45.20%
+Grade: E
+
+
+
+
+

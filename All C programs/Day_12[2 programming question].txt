@@ -1,0 +1,305 @@
+Title: Interactive Tea Stall Experience
+
+
+
+Introduction:
+
+Imagine strolling down a charming street, enticed by the inviting aroma of freshly brewed beverages.
+
+You arrive at a cozy tea stall, greeted by a friendly attendant. Prepare for an interactive journey through the Tea Stall Counter!
+
+
+
+Scenario:
+
+
+
+Welcome and Menu:
+
+You enter the tea stall, warmly welcomed by the attendant:
+
+
+
+Attendant: "Welcome to our Tea Stall Counter! Our menu:"
+
+1
+
+Tea --------------------- Rs. 10
+
+Coffee ------------------ Rs. 20
+
+Cold coffee ------------- Rs. 50
+
+Exit
+
+Attendant: "Choose by entering a number (1-4):"
+
+
+
+[User enters choice]
+
+
+
+Customize Order:
+
+Based on your choice, the attendant guides you:
+
+
+
+[If choice is 1:]
+
+Attendant: "How many cups of refreshing tea?"
+
+
+
+[If choice is 2:]
+
+Attendant: "How many cups of aromatic coffee?"
+
+
+
+[If choice is 3:]
+
+Attendant: "How many cups of chilled cold coffee?"
+
+
+
+[User enters quantity]
+
+Total and Payment:
+
+The attendant shares your order total and awaits payment:
+
+
+
+Attendant: "Total for [quantity] cup(s): Rs. [total_price]."
+
+
+
+Attendant: "Enter your payment amount: Rs."
+
+
+
+[User enters amount_paid]
+
+
+
+Attendant: "Change: Rs. [change]."
+
+
+
+Continuation or Farewell:
+
+Choose to explore more or conclude your visit:
+
+
+
+Attendant: "Explore more or finalize? (Type 'Y' for Yes or 'N' for No):"
+
+
+
+[User enters order_again]
+
+
+
+[If user wants to continue:]
+
+Attendant: "Certainly, let's explore."
+
+
+
+[If user doesn't want to continue:]
+
+Attendant: "Thank you for visiting! We look forward to serving you again soon!"
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int tea=10,coffee=20,coldcoffee=50,choice,qty,totalamt1,totalamt2,totalamt3;
+    char Y,y ;
+    again:{
+    printf("Enter your choice:");
+    scanf("%d",&choice);
+    if(choice ==1)
+    {
+        printf("How many cups of refreshing tea?");
+        scanf("%d",&qty);
+        totalamt1=qty*tea;
+        printf("\nExplore more or finalize?");
+        scanf("%c%c",&Y,&y);
+        if(Y=='Y' || y=='y')
+        {
+        goto again;
+        }
+        else
+        {
+            printf("\ntotal for %d cups:Rs. %d\n",qty,totalamt1);
+            printf("Thank you for visiting! We look forward to serving you again soon!");
+        }
+    }
+    else if(choice==2)
+    {
+       printf("How many cups of refreshing coffee?");
+        scanf("%d",&qty);
+        totalamt2=qty*coffee;
+         printf("\nExplore more or finalize?");
+        scanf("%c%c",&Y,&y);
+        if(Y=='Y' || y=='y')
+        {
+        goto again;
+        }
+        else
+        {
+            printf("\ntotal for %d cups:Rs. %d\n",qty,totalamt1+totalamt2);
+             printf("Thank you for visiting! We look forward to serving you again soon!");
+        }  
+    }
+    else if(choice==3)
+    {
+       printf("How many cups of refreshing coldcoffee?");
+        scanf("%d",&qty);
+        totalamt3=qty*coldcoffee;
+        printf("\nExplore more or finalize?");
+        scanf("%c%c",&Y,&y);
+        if(Y=='Y' || y=='y')
+        {
+        goto again;
+        }
+        else
+        {
+            printf("\ntotal for %d cups:Rs. %d\n",qty,totalamt3+totalamt1+totalamt2);
+             printf("Thank you for visiting! We look forward to serving you again soon!");
+        }   
+    }
+    else if(choice==4)
+    {
+        printf("Exit");
+    }
+  } 
+    return 0;
+}
+
+Q2.Write a C program for a service center by following given Rules and Guide lines.
+
+
+-> This service center only accepts 2 wheeler ,3 wheeler & 4 wheeler . If any other vehicle
+
+came to you , you have to show a message that "this service center is not accepting
+
+other than 2 wheeler, 3 wheeler and 4 wheeler".
+
+
+
+-> If the vehicle is 2 ,3 & 4 only then you have to ask the user what is the age of the vehicle.
+
+
+
+-> If the age your vehicle is above 8 months then only accept the service center
+
+otherwise you have to show a message that "your vehicle servie will done after a while".
+
+
+
+-> If the vehicle age is greater than 8 months then show options to the user on the console.
+
+
+
+Options:
+--------
+
+
+1)Enter 1 for tyre problem
+
+2)Enter 2 for fuel problem
+
+3)Enter 3 for engine issue
+
+4)Enter 3 for engine issue
+
+
+
+-> If the user enter 1 as input so it is tyre problem statement so you have to show a message "how many tyres you are facing the issue ?", based on the issue on the no of tyres,
+
+generate the bill.
+
+
+
+-> For example tyre cost Rs. 400 , if the user providing 3 tyre then the bill should be
+
+generated as Rs. 1200 in below format.
+
+
+
+Name of the owener
+
+Name of the bike
+
+Issue
+
+Bill
+
+
+
+-> For fuels problem cost is Rs.1500
+
+-> For engine issue cost is Rs.5000
+
+-> For general servicing cost is Rs.1000
+
+
+
+And generate the bill in the above format.
+
+Ans:
+#include<stdio.h>
+int main()
+{
+    int vehicle,age,issue,choice;
+    int tyre=400,fuel=1500,engine=5000,servicecharge=1000;
+    printf("Enter vehicle types:");
+    scanf("%d",&vehicle);
+    if(vehicle==2 || vehicle==3 || vehicle==4)
+    {
+     printf("what is the age of the vehicle:");
+     scanf("%d",&age);
+     if(age>8)
+     {
+         
+         printf("Enter 1 for tyre problem\nEnter 2 for fuel problem\nEnter 3 for engine issue\n");
+         printf("Enter your choice problem:");
+         scanf("%d",&choice);
+        if(choice==1)
+        {
+            printf("how many tyres you are facing the issue ?");
+            scanf("%d",&issue);
+            tyre=tyre*issue+servicecharge;
+            printf("Total Bill is Rs.%d",tyre);
+        }
+        else if(choice==2)
+        {
+           printf("how many facing the issue in fuel ?");
+            scanf("%d",&issue);
+            fuel=fuel*issue+servicecharge;
+            printf("Total Bill is Rs.%d",fuel); 
+        }
+        else if(choice==3)
+        {
+            printf("how many facing the issue  in engine?");
+            scanf("%d",&issue);
+            engine=engine*issue+servicecharge;
+            printf("Total Bill is Rs.%d",engine);
+        }
+       
+     }
+     else
+     {
+         printf("your vehicle servie will done after a while");
+     }
+    }
+    else
+    {
+     printf("this service center is not accepting other than 2 wheeler, 3 wheeler and 4 wheeler ");
+    }
+    return 0;
+}

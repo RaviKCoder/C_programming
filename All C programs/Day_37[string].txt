@@ -1,0 +1,177 @@
+Qn:-1
+SortStringInDecendingOrder
+ Write a c program to sort the String in Descending Order  ,after sorting print the result in string format?  
+
+---------
+Sample input :- CoreJava
+
+Sample output :
+Before sorting the array : CoreJava
+After sorting the array : vroeaaJC
+Sample Input
+CoreJava
+Sample Output
+vroeaaJC
+
+Ans:-
+#include <stdio.h>
+
+int main() {
+    char s[100];  
+    scanf("%s", s);  
+
+    int i, j;
+    char t;
+    
+    for(i = 0; s[i] != '\0'; i++) {
+        for(j = i + 1; s[j] != '\0'; j++) {
+            if(s[i] < s[j]) {
+                t = s[i];
+                s[i] = s[j];
+                s[j] = t;
+            }
+        }
+    }
+
+    puts(s);  
+    return 0;
+}
+
+
+*************************************************************************************************************************************************************
+
+QN:2
+Program Questions
+CountTheFrequencyOfEachElement
+ Write a c program to print all the frequency of character present in string .
+--------
+Sample input: String s=" Hello Everyone"
+
+Sample output  :-
+The frequency of H is 1
+The frequency of e is 3
+The frequency of l is 2
+The frequency of o is 2
+The frequency of   is 1  --------THIS IS FOP CHECKING THE SPACE COUNT 
+The frequency of E is 1
+The frequency of v is 1
+The frequency of r is 1
+The frequency of y is 1
+The frequency of n is 1
+Sample Input
+Hello Everyone
+Sample Output
+The frequency of H is 1
+The frequency of e is 3
+The frequency of l is 2
+The frequency of o is 2
+The frequency of   is 1  --------THIS IS FOP CHECKING THE SPACE COUNT 
+The frequency of E is 1
+The frequency of v is 1
+The frequency of r is 1
+The frequency of y is 1
+The frequency of n is 1
+
+Ans:-
+#include <stdio.h>
+#include<string.h>
+
+int main() {
+    char s[100];  
+      scanf("%s",s);
+      int c;
+       int len=strlen(s);
+       printf("Character frequencies in the string:\n");
+     for(int i=0;i<len;i++)
+      {
+           
+          c=1;
+          for(int j=i+1;j<len;j++)
+          {
+          if(s[i]==s[j])
+         {
+              c++;
+              s[j]=-1;
+              }
+           }
+           if(s[i]!=-1)
+               printf("The frequency of %c is %d\n",s[i],c);
+          }
+    
+     }
+**********************************************************************************************************************************
+
+Qn:-3
+StringPalindrome
+Write a c program to check the String is Palindrome  or Not .
+-------
+Sample input : madam
+
+Sample output : madam is a palindrome
+Sample Input
+madam
+Sample Output
+madam is a palindrome
+********************************************************************************************************************************
+
+Qn:-4
+SortString
+Write a C program to sort the string data and print it.
+
+input 1:
+-------
+	 Enter a String : apple
+
+output  : 
+---------
+	After Sorting the String is : aelpp
+Sample Input
+apple
+Sample Output
+aelpp
+
+
+Ans:-
+#include <stdio.h>
+
+int main() {
+    char s[100];  
+    scanf("%s", s);  
+
+    int i, j;
+    char t;
+    
+    for(i = 0; s[i] != '\0'; i++) {
+        for(j = i + 1; s[j] != '\0'; j++) {
+            if(s[i] > s[j]) {
+                t = s[i];
+                s[i] = s[j];
+                s[j] = t;
+            }
+        }
+    }
+
+    puts(s);  
+    return 0;
+}
+
+
+************************************************************************************************************************
+Qn:-5
+AnagramString
+Write a c Program to check whether two given strings are anagram of each other or not.
+-------
+Sample input 1:- listen
+Sample input 2:- silent
+Sample output: this are anagram String
+
+Sample input 1:- Jack
+Sample input 2:- Jake
+Sample output : this is not are anagram String
+Sample Input
+listen
+silent
+Sample Output
+This are anagram String
+
+Ans:-

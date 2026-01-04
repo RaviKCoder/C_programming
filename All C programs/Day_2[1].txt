@@ -1,0 +1,191 @@
+Ques:1
+------------
+Write a C program to reverse the given 2 digit number and print it.
+Note : [Don't take the number which ends with zero [0] ]
+
+Input as : 
+num = 34
+Output as :
+The number is 34
+Reverse is 43
+
+Input as : 
+The number is 25
+Reverse is 52
+
+ANS:
+#include <stdio.h>
+
+int main()
+{
+    int n,reverse;
+    printf("Enter any two digit number:");
+    scanf("%d",&n);
+    reverse=(n%10*10) + (n/10);
+    printf("The number is %d",reverse);
+    return 0;
+}
+
+
+Ques:2
+------------
+Write a C program to print the middle digit of a given 3 digit number.
+Input as : 
+num = 345
+Output as : 
+The number is 345
+Middle digit is 4
+
+Input as : 
+num = 132
+Output as : 
+The number is 132
+Middle digit is 3
+
+ANS:
+#include <stdio.h>
+
+int main()
+{
+    int n,md;
+    printf("Enter any three digit number:");
+    scanf("%d",&n);
+    md=n/10%10;
+    printf("The middle digit is %d",md);
+    return 0;
+}
+
+Ques:3
+------------
+Write a C program to Convert Temperature From Celsius to Fahrenheit.
+Formula: F = (C × 9/5) + 32
+
+Input as : 
+Celsius = 0
+Output as :
+Temperature in Celsius: 0
+Temperature in Fahrenheit: 32
+
+Input as : 
+Celsius = 25
+Output as :
+Temperature in Celsius: 0
+Temperature in Fahrenheit: 77
+
+ANS:
+#include <stdio.h>
+
+int main()
+{
+    float c,f;
+    printf("Enter temperature in celsius:");
+    scanf("%f",&c);
+    printf("Temperature in celsius: %.2f\n",c);
+    f=(c * 9/5) + 32;
+    printf("temperature in fahrenheit: %.2f",f);
+    return 0;
+}
+
+
+Ques:4
+------------
+TV Shopping Invoice Calculation
+A TV shopping store offers products with taxes, VAT, and discounts. Write a C program that prints the invoice bill in the given format.
+
+Purchase amount = 3000
+Calculates the following:
+Tax (10%) → tax = purchaseAmount × 0.10
+VAT (12%) → vat = purchaseAmount × 0.12
+Discount : 5% of purchaseAmount
+
+Total Amount to pay using:
+Total = Purchase Amount + Tax + VAT - Discount.
+
+For the above input the Output is :
+********** TV Shopping Invoice **********
+Purchase Amount  : Rs.3000.00
+Tax (10%)        : Rs.300.00
+VAT (12%)        : Rs.360.00
+Discount         :  Rs.60.00
+--------------------------------------
+Total Amount     : Rs.3600.00
+****************************************
+
+ANS1:
+
+#include <stdio.h>
+
+int main()
+{
+    float pa=3000;
+    float tax=pa*0.10;
+    float vat=pa*0.12;
+    float dis=pa*0.05;
+    float total=pa+tax+vat-dis;
+    printf("For the above input the output is:\n");
+    printf("*****Tv Shopping Invoice *****\n");
+    printf("purchase Amount : Rs.%.2f\n",pa);
+    printf("tax(10%) : Rs.%.2f\n",tax);
+    printf("vat(12%) : Rs.%.2f\n",vat);
+    printf("Discount :%.2f\n",dis);
+    printf("-----------------------\n");
+    printf("Total Amount : Rs.%.2f\n",total);
+    printf("*************************");
+    return 0;
+}
+
+/*ANS2:
+#include<stdio.h>
+int main()
+{
+  int pa,tax,vax,dis,tamount,t;
+  printf("purchase Amount:");
+  scanf("%d",&pa);
+  tax=pa*0.10;
+  vat=pa*0.12;
+  dis=pa*5/100;
+  tamount=pa+tax+vat-dis;
+  printf("TAX=%d\n",tax);
+  printf("VAT=%d\n",vat);
+  printf("DISCOUNT=%d\n",dis);
+  printf("Total amount=%d\n",tamount);
+  return 0;  
+}*/
+
+
+
+Ques:5
+------------
+Write a C program to evaluate the following polynomial expression:
+			(4x^4+7x^3+21x^2-65x+3)
+for a given value of x is 3.
+[Note : Consider x^4 means x power 4.]
+
+Output is: The result of the polynomial for x = 3 is: 324
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int x=3;
+    int result=4*(x*x*x*x)+7*(x*x*x)+21*(x*x)-65*x+3;
+    printf("The result of the polynomial for x=3 is : %d",result);
+    return 0;
+}
+
+/*ANS2:
+#include<stdio.h>
+#include<math.h>
+int main()
+{
+  int x,result;
+  printf("Enter any number:");
+  scanf("%d",&x);
+  result=( (4*pow(x,4))+(7*pow(x,3))+(21*pow(x,2))-(65*x)+3 );
+  printf("%d",result);
+  
+  return 0;
+    
+}*/
+
+

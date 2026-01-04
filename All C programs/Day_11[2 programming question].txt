@@ -1,0 +1,138 @@
+Q1.Write a C program to input electricity unit charges and calculate total electricity bill according to the given condition:
+For first 50 units Rs. 0.50/unit
+For next 100 units Rs. 0.75/unit
+For next 100 units Rs. 1.20/unit
+For unit above 250 Rs. 1.50/unit
+An additional surcharge of 20% is added to the bill.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    float unit,amount,subcharge,TotalBill;
+    scanf("%f",&unit);
+    if(unit>0)
+    {
+        if(unit<=50)
+         {
+            amount=unit*0.50;
+            subcharge=amount*0.2;
+            TotalBill=amount+subcharge;
+            printf("Base Bill:Rs.%.2f\n",amount);
+            printf("Surcharge (20%):Rs.%.2f\n",subcharge);
+            printf("Total Bill:Rs.%.2f\n",TotalBill);
+          }
+            else if(unit<=150)
+            {
+             amount=50*0.50+(unit-50)*0.75;
+                subcharge=amount*0.2;
+                TotalBill=amount+subcharge;
+                  printf("Base Bill:Rs.%.2f\n",amount);
+                printf("Surcharge (20%):Rs.%.2f\n",subcharge);
+                printf("Total Bill:Rs.%.2f\n",TotalBill);
+             }
+            else if(unit<=250)
+             {
+                amount=50*0.50+100*0.75+(unit-150)*1.20;
+                subcharge=amount*0.2;
+                 TotalBill=amount+subcharge;
+                 printf("Base Bill:Rs.%.2f\n",amount);
+                printf("Surcharge (20%):Rs.%.2f\n",subcharge);
+                 printf("Total Bill:Rs.%.2f\n",TotalBill);
+                }
+            else if(unit>250)
+             {
+             amount=50*0.5+100*0.75+100*1.20+(unit-250)*1.50;
+                subcharge=amount*0.2;
+                TotalBill=amount+subcharge;
+                 printf("Base Bill:Rs.%.2f\n",amount);
+                printf("Surcharge (20%):Rs.%.2f\n",subcharge);
+                printf("Total Bill:Rs.%.2f\n",TotalBill);
+             }
+    }
+    else if(unit<0)
+    {
+    printf("Invalid units");
+    }
+    else
+    {
+      printf("Units cannot be Zero");
+    }
+            return 0;
+}
+
+Q2.OvertimePay
+Write a C program to compute the overtime pay for an employee based on the following conditions:
+
+Conditions:
+Overtime Pay Calculation:
+An employee only earns overtime pay for hours worked beyond 40.
+The overtime pay rate is 1.5 times the hourly rate.
+If the employee is on vacation, their overtime rate is doubled instead of 1.5×.
+Bonus Condition:
+If the total hours worked is greater than 70, the gross overtime pay is increased by 15%.
+Tax Deduction:
+The overtime pay is subject to a tax percentage, which should be deducted from the gross overtime pay.
+If the total hours worked is 40 or less, the overtime pay should be $0.00.
+Input:
+Hourly rate (double)
+Number of hours worked (double)
+Vacation status (int → 1 for Yes, 0 for No)
+Tax rate (double → percentage)
+Output:
+The final overtime pay after applying the tax deduction.
+
+Example Input/Output:
+Input	Output
+20 45 0 10	Overtime Pay: 135.00
+25 50 1 12	Overtime Pay: 440.00
+30 75 0 15	Overtime Pay: 1323.75
+18 40 0 10	Overtime Pay: 0.00
+22 42 0 5	Overtime Pay: 62.70
+
+
+Note:- based on given senario take value from user using scanf
+
+
+Enter hourly rate: 20
+Enter hours worked: 45
+Is the employee on vacation? (1 for Yes, 0 for No): 0
+Enter tax rate (percentage): 10
+
+Output :-
+Overtime Pay: 135.00
+
+ANS:
+#include <stdio.h>
+
+int main()
+{
+    float hr, rate, isVacation, taxPer;
+    float total = 0;
+    scanf("%f%f%f%f",&rate,&hr,&isVacation,&taxPer);
+     
+    if(hr>40) {
+        hr-=40;
+       
+        if(isVacation == 1) {
+            total = (hr * rate) * 2;
+        }
+        else {
+             total = (hr * rate) * 1.5;
+        }
+   
+    if(hr>70) {
+        total = total + total*0.15;
+    }
+   
+    total = total - (total * taxPer)/100;
+    printf("Overtime Pay: %.2f",total);
+    }
+    else {
+        printf("Overtime Pay: %.2f",total);
+    }
+   
+
+    return 0;
+}
+

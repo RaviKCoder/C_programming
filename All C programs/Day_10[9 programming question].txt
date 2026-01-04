@@ -1,0 +1,476 @@
+Q1.C program to print weekday based on given number.
+ANS:
+#include<stdio.h>
+int main()
+{
+    int day;
+    scanf("%d",&day);
+    if(day==1)
+    {
+        printf("SUNDAY");
+        return 0;
+    }
+    else if(day==2)
+    {
+        printf("MONDAY");
+        return 0;
+    }
+    else if(day==3)
+    {
+        printf("TUESDAY");
+        return 0;
+    }
+    else if(day==4)
+    {
+        printf("WEDNESDAY");
+        return 0;
+    }
+    else if(day==5)
+    {
+        printf("THRUSDAY");
+        return 0;
+    }
+    else if(day==6)
+    {
+        printf("FRIDAY");
+        return 0;
+    }
+    else if(day==7)
+    {
+        printf("SATURDAY");
+        return 0;
+    }
+    else{
+        printf("INVALID DAY");
+    }
+    return 0;
+}
+
+Q2.Write a C program that takes a student's marks (0 to 100) as input and displays the corresponding grade based on the following criteria:
+
+Grading System:
+90 - 100 → Grade A
+80 - 89 → Grade B
+70 - 79 → Grade C
+60 - 69 → Grade D
+50 - 59 → Grade E
+Below 50 → Fail
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int marks;
+    scanf("%d",&marks);
+    if(marks>100)
+    {
+      printf("Invalid marks! Please enter between 0 and 100");   
+    }
+    else if(marks>89 && marks<=100)
+    {
+        printf("Grade: A");
+        return 0;
+    }
+     else if(marks>79 && marks<=89)
+    {
+        printf("Grade: B");
+        return 0;
+    }
+    else if(marks>69 && marks<=79)
+    {
+        printf(" Grade: C");
+        return 0;
+    }
+    else if(marks>59 && marks<=69)
+    {
+        printf("Grade: D");
+        return 0;
+    }
+    else if(marks>49 && marks<=59)
+    {
+        printf("Grade: E");
+        return 0;
+    }
+    else
+    {
+        printf("Grade: Fail");
+    }
+    return 0;
+}
+
+Q3.Write a C program that takes three integers representing the sides of a triangle and determines its type using an else if ladder.
+Triangle Classification Rules:
+
+If all sides are equal, print "Equilateral Triangle".
+If any two sides are equal, print "Isosceles Triangle".
+If all three sides are different, print "Scalene Triangle".
+ANS:
+#include<stdio.h>
+int main()
+{
+    int side1,side2,side3;
+    scanf("%d%d%d",&side1,&side2,&side3);
+    if(side1==side2 && side1==side3)
+    {
+        printf("Equilateral Triangle");
+    }
+    else if(side1==side2 || side1==side3 ||side2==side3)
+    {
+        printf("Isosceles Triangle");
+    }
+    else if(side1!=side2 && side2!=side3)
+    {
+        printf("Scalene Triangle");
+    }
+    return 0;
+}
+
+Q4.Treasure Hunt 🏴‍☠️
+Game Rules:
+The player chooses a path (1, 2, or 3).
+Each path leads to Treasure, Trap, or Empty.
+The game prints the result based on the choice.
+Path 1: Nothing here...
+Path 2: You found GOLD! 
+Path 3: Oops! You fell into TRAP!
+if any path in not matching then print Invalid Path...!
+ANS:
+#include<stdio.h>
+int main()
+{
+    int path;
+    scanf("%d",&path);
+    if(path==1)
+    {
+        printf("Nothing here...");
+    }
+    else if(path==2)
+    {
+        printf("You found GOLD! ");
+    }
+    else if(path==3)
+    {
+        printf("Oops! You fell into a TRAP!");
+    }
+    else
+    {
+        printf("Invalid Path...!");
+    }
+    return 0;
+}
+
+Q5.Write a C program that takes a single character as input and determines its type using an else if ladder:
+
+"Uppercase Letter" if it is between 'A' and 'Z'.
+"Lowercase Letter" if it is between 'a' and 'z'.
+"Digit" if it is between '0' and '9'.
+"Special Character" otherwise.
+ANS:
+#include<stdio.h>
+int main()
+{
+    char ch;
+    scanf("%c",&ch);
+    if(ch>='A' && ch<='Z')
+    {
+        printf("Uppercase");
+    }
+    else if(ch>='a' && ch<='z')
+    {
+        printf("Lowercase");
+    }
+    else if(ch>=48 && ch<=56)
+    {
+        printf("Digit");
+    }
+    else
+    {
+        printf("Special character");
+    }
+    return 0;
+}
+
+Q6.Write a C program that takes two integers as input and determines which number is closest to 50 using only an else-if ladder.
+
+Constraints:
+Use  if-else if statements .
+If both numbers are equally close to 50, print both numbers.
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int n1,n2;
+    scanf("%d%d",&n1,&n2);
+   int n3=50-n1;
+   int n4=n2-50;
+    if(n3>n4)
+    {
+        printf("Number closest to 50: %d",n2);
+    }
+    
+    else if(n3==n4)
+    {
+        printf("Both numbers are equally close to 50: %d and %d",n1,n2);
+    }
+    else{
+         printf("Number closest to 50: %d",n1);
+    }
+    return 0;
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int n1,n2;
+    scanf("%d%d",&n1,&n2);
+   int n3=50-n1;
+  
+   int n4=n2-50;
+    if(n3>n4)
+    {
+        printf("Number closest to 50: %d",n2);
+    }
+    
+    else if(n3==n4)
+    {
+        printf("Both numbers are equally close to 50: %d and %d",n1,n2);
+    }
+    else{
+         printf("Number closest to 50: %d",n1);
+    }
+    return 0;
+}
+
+ANS3:
+#include<stdio.h>
+int main()
+{
+    int n1,n2;
+    scanf("%d%d",&n1,&n2);
+    if(50-n1>n2-50)
+    {
+        printf("Number closest to 50: %d",n2);
+    }
+    else if(50-n1<n2-50)
+    {
+        printf("Number closest to 50: %d",n1);
+    }
+    else
+    {
+        printf("Both numbers are equally close to 50: %d and %d",n1,n2);
+    }
+    return 0;
+}
+
+Q7.Write a c program to find the maximum number among three number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n1,n2,n3;
+    scanf("%d%d%d",&n1,&n2,&n3);
+    if(n1>n2 && n1>n3)
+    {
+        printf("%d",n1);
+    }
+    else if(n2>n1 && n2>n3)
+    {
+        printf("%d",n2);
+    }
+    else if(n3>n1 && n3>n1)
+    {
+        printf("%d",n3);
+    }
+    else if(n1=n2=n3)
+    {
+        printf("All are same");
+    }
+    else{
+        printf("invalid");
+    }
+    return 0;
+}
+
+Q8.Write a C program that takes  3 integer N1, N2, N3 and checks if its digits are in strictly increasing order (left to right) or Decreasing Order.
+For example : 
+N1 = 1, N2 = 2, N3 = 4
+N1<N2<N3 [Strictly Increasing]
+
+If the digits increase strictly, print "Strictly Increasing".
+If the digits are equal anywhere, print "Not Strictly Increasing".
+If the digits decrease at any point, print "Decreasing Order".
+
+Use only else-if ladder.
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int n1,n2,n3;
+    scanf("%d%d%d",&n1,&n2,&n3);
+    if(n1<n2 && n2<n3)
+    {
+        printf("Strictly Increasing");
+    }
+    else if(n1>n2 ||n2>n3)
+    {
+        printf("Decreasing Order");
+    }
+    else
+    {
+        printf("Not Strictly Increasing");
+    }
+    return 0;
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int n1,n2,n3;
+    scanf("%d%d%d",&n1,&n2,&n3);
+    if(n1<n2 && n2<n3)
+    {
+        printf("Strictly Increasing");
+    }
+    else if(n1>n2 &&n2>n3)
+    {
+        printf("Decreasing Order");
+    }
+    else
+    {
+        printf("Not Strictly Increasing");
+    }
+    return 0;
+}
+
+Q9.Interview Question by using if else 
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--=-=-
+
+Candy Box Fitting Problem
+Carlo is shipping out orders of candy to local grocery stores. Each box has a maximum weight limit w. Carlo has two types of candy bars:
+
+Small bars (s) weigh 1 kg each.
+Large bars (l) weigh 5 kg each.
+Carlo always tries to fit large bars first, before adding small bars to fill the remaining weight.
+
+Write a C program that takes three integers:
+
+s → Number of small bars available.
+l → Number of large bars available.
+w → Maximum weight limit of the box.
+Your task is to determine how many small bars can fit in the box, following the given criteria. If it's impossible to fill the box, print -1.
+
+Constraints
+0 ≤ s, l ≤ 1000
+1 ≤ w ≤ 5000
+
+Input Format:
+Three space-separated integers: s l w
+
+Output Format:
+Print the number of small bars used.
+Print -1 if it's impossible to fill the box.
+
+Example Test Cases
+Test Case 1
+Input:
+Enter number of small bars : 4
+Enter number of large bars : 1
+Enter maximun weight : 9
+ 
+
+Output:
+Number of small bar used is : 4
+
+Explanation:
+1 large bar (5 kg) is used first.
+4 small bars (4 kg) are added to make a total of 9 kg.
+
+Test Case 2
+Input:
+Enter number of small bars : 4
+Enter number of large bars : 1
+Enter maximun weight : 4
+ 
+
+Output:
+Number of small bar used is : 4
+
+Explanation:
+
+No large bars can be used because w < 5.
+Only 4 small bars are used to reach exactly 4 kg.
+
+Test Case 3
+Input:
+Enter number of small bars : 2
+Enter number of large bars : 2
+Enter maximun weight : 6
+ 
+
+Output:
+Number of small bar used is : 1
+Explanation:
+1 large bar (5 kg) is used first.
+1 small bar (1 kg) is added to make a total of 6 kg.
+
+Test Case 4
+Input:
+Enter number of small bars : 6
+Enter number of large bars : 1
+Enter maximun weight : 13
+ 
+Output:
+Number of small bar used is : -1
+Explanation:
+1 large bar (5 kg) is used first.
+6 small bars (6 kg) are available, but 8 kg is needed.
+Not enough small bars available, so it's impossible to reach 13 kg.
+
+Test Case 5
+Input:
+Enter number of small bars : 60
+Enter number of large bars : 100
+Enter maximun weight : 550
+ 
+
+Output:
+Number of small bar used is : 50
+Explanation:
+100 large bars are available, but only 110 (550 / 5) can be used.
+The remaining weight is 50 kg, so 50 small bars are used.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int smp,lgp,w,tlp,tsp,total;
+    printf("Enter total numbers of small product:");
+    scanf("%d",&smp);
+     printf("Enter total numbers of large product:");
+    scanf("%d",&lgp);
+     printf("Enter maximum weight limit of box:");
+    scanf("%d",&w);
+    if(w>=5)
+    {
+      tlp=w/5;
+      tsp=w%5;
+      total=tlp*5+tsp;
+      total==w;
+      printf("number of small bars:%d",tsp);
+    }
+    else if(w<5)
+    {
+       tsp=w%5;
+    }
+    printf("Total small bars %d",tsp);
+    else
+    {
+        
+    }
+    return 0;
+    
+}

@@ -1,0 +1,164 @@
+Q1.Find Pair
+Write a program to print pairs of two number whose sum is equals to given number
+
+Test Case 1 :
+-------------
+input :
+size = 8
+array elements = -3 -2 1 2 4 5 6 7
+given number = 2
+
+output :
+Pairs with sum 2 are:
+(-3, 5)
+(-2, 4)
+
+
+Test Case 2 :
+-------------
+input :
+size = 10
+array elements = 1 2 3 4 5 6 7 8 9 10
+given number = 10
+
+output :
+Pairs with sum 10 are:
+(1, 9)
+(2, 8)
+(3, 7)
+(4, 6)
+
+
+Test Case 3 :
+-------------
+input :
+size = 5
+array elements = 1 2 3 4 5
+given number = 10
+
+output :
+No Pairs
+
+Sample Input
+8
+-3
+-2
+1
+2
+4
+5
+6
+7
+2
+Sample Output
+(-3, 5)
+(-2, 4)
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+      scanf("%d",&a[i]);
+    }
+    int gn,flage=0;
+    scanf("%d",&gn);
+    for(i=0;i<n-1;i++)
+    {
+        for(j=i+1;j<n;j++)
+        {
+            if((a[i]+a[j])==gn)
+            {
+                  printf("(%d, %d)\n",a[i],a[j]);
+                  flage=1;
+            } 
+        }
+    }
+    if(flage==0)
+      printf("No Pairs");
+    return 0;
+}
+
+Q2.OddNumberTimes
+Write a program in C to find the number occurring odd number of times in an array.
+
+All numbers occur even number of times except one number which occurs odd number of times.
+
+
+Test Case 1 :
+---------------
+ Input :
+ Enter array size : 9 
+ Enter 9 elements in the array : 8 3 8 5 4 3 4 3 5
+
+ Expected Output :
+ The element odd number of times is : 3
+
+
+Test Case 2 :
+---------------
+ Input :
+ Enter array size : 8 
+ Enter 9 elements in the array : 1 1 3 1 2 3 2 2
+
+ Expected Output :
+ The element odd number of times is : 1 2
+
+
+Test Case 3 :
+---------------
+ Input :
+ Enter array size : 8 
+ Enter 9 elements in the array : 1 1 2 2 1 1 3 3
+
+ Expected Output :
+ Element Not Found
+
+Sample Input
+9
+8
+3
+8
+5
+4
+3
+4
+3
+5
+Sample Output
+The element odd number of times is :3 
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,i,j,flag=0;
+    scanf("%d",&n);
+    int a[n];
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&a[i]);
+    }
+    printf("The element odd number of times is :");
+    for(i=0;i<n;i++)
+    {
+        int count=1;
+        for(j=i+1;j<n;j++)
+        {
+            if(a[i]==a[j])
+            {
+                count++;
+                flag=1;
+            }
+        }
+        if(count>1 && count%2!=0) 
+           printf("%d ",a[i]);
+    }
+    if(flag==0) printf("Element Not Found");
+
+    return 0;
+}

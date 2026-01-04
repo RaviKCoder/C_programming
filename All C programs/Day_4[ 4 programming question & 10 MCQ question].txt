@@ -1,0 +1,251 @@
+Que 1 : 
+------------------------
+Write a 'C' program to take the marks of a student in 5 subjects as input and determine how many subjects have marks greater than or equal to 35 and how many have marks less than 35. 
+The program should not use any control statements (if, else, switch, etc.) or the ternary operator. 
+
+Sample input  : int sub1 = 38, sub2 = 34, sub3 = 35, sub4 = 78, sub5 = 20
+
+Sample Output : Pass in 3 subject and fail in 2 subject.  
+       
+========================================================================================================     
+Que 2 :
+------------------------
+ Write a 'C' program to take the number of seconds and convert into (H:M:S)
+Sample input  : int seconds = 3665
+
+Sample Output : 1 hour 1 minute and 5 second
+========================================================================================================     
+Ques - 3
+------------------------
+Using ternary operator write a C program for a bookstore named "BookWorld" that calculates the discounted amount based on the total purchase amount. 
+ 
+The store provides three types of discounts to its customers:
+-> If the total purchase amount is less than Rs. 1000, there is no discount.
+-> If the total purchase amount is between Rs. 1000 and Rs. 5000 (inclusive), customers get a 5% discount on the total purchase amount.
+-> If the total purchase amount is greater than Rs. 5000, customers get a 10% discount on the total purchase amount.
+
+Sample input  : purchase amount = 999
+Sample output : total amount = 999
+
+Sample input  : purchase amount = 2000
+Sample output : total amount including 5% discount = 1900
+
+Sample input  : purchase amount = 10000
+Sample output : total amount including 10% discount = 9000
+======================================================================================================== 
+
+Que 4 : 
+------------------------
+You are developing a program for an online bus ticket booking platform called "BusTicketBooker." 
+The platform offers tickets for a fixed price of Rs. 300 per seat. However, there are discounts available for senior citizens.      
+If a passenger's age is between 60 and 100 (inclusive), they will receive a 20% discount on the total booking cost.
+
+Write a C program for "BusTicketBooker" that takes the number of tickets and the age of the passenger as inputs and calculates the total booking cost after applying any applicable discount using the ternary operator. 
+The program should then display the bill with a suitable message, including the total cost and the discount amount (if applicable).
+Your task is to implement the program logic inside the main function by using only Ternary Operator.
+
+Example 1: Passenger is not a senior citizen
+Sample Input: 
+              number of tickets: 3
+              age of the passenger: 45
+
+Sample Output:
+              Total cost before discount: Rs. 900.00
+              Discount amount: Rs. 0.00
+              Total cost after discount: Rs. 900.00
+
+
+Example 2: Passenger is a senior citizen
+Sample Input:
+              number of tickets: 2
+              age of the passenger: 65
+
+Sample Output:
+              Total cost before discount: Rs. 600.00
+              Discount amount: Rs. 120.00
+             Total cost after discount: Rs. 480.00
+
+ MCQ
+--------------
+Q1.
+ What will be the output of bellow code?
+
+#include <stdio.h>
+int main() {
+    int x = 5, y = 2, z;
+    z = x / y * x % y;
+    printf("%d\n", z);
+    return 0;
+}
+
+A) 0
+B) 1
+C) 2
+D) Compilation Error
+
+
+Q2.
+What will be the output for the following C code?
+
+#include <stdio.h>
+int main()
+{
+    int a = 8;
+    double b = 2.6;
+    int c;
+    c = a + b;
+    printf("%d", c);
+    return 0;
+}
+
+A) 10.6
+B) 10
+C) 11
+D) 16
+
+
+Q3.
+What will be the output for the following C code?
+
+#include <stdio.h>
+int main()
+{
+    int x = 4, y = 2;
+    x /= x / y;
+    printf("%d\n", x);
+    return 0;
+}
+
+A) 4
+B) 2
+C) 1
+D) 0
+
+Q4.
+Consider the following program fragment,and choose the correct one.
+
+#include <stdio.h>
+int main()
+{
+  int a,b=2,c;
+  a=2*(b++);
+  c=2*(++b);
+  printf("a=%d, b=%d, c=%d",a,b,c);
+  return 0;
+}
+
+A) a=4, b=2, c=6
+B) a=2, b=4, c=4
+C) a=4, b=4, c=8
+D) a=6, b=4, c=8
+
+Q5.
+What will be the output of following program ?
+
+  #include <stdio.h>
+  void main()
+  {   
+    int x=(20 || 40 ) && (10);
+    printf("x= %d",x);
+  }
+
+A) x= 60
+B) x= 70
+C) x= 0
+D) x= 1
+
+
+Q6.
+What will be the output of this below program?
+
+#include<stdio.h>
+int main()
+{
+  int a=3, b=9;
+  printf("%d", ++(a*b+1));
+  return 0;
+}
+
+A) 28
+B) 29
+C) 30
+D) Compilation error
+
+
+Q7.
+What will be the output of this below program?
+
+#include<stdio.h>
+int main() {
+int a = 5;
+int b = 4;
+a += b % a;
+printf("%d",a);
+return 0;
+}
+
+A) 7
+B) 8
+C) 9
+D) 10
+E) 9.0
+
+
+Q8.
+What will be the output of this below program?
+
+#include<stdio.h>
+int main() {
+printf("%d ", 2 + 3 * 4 + 5 == 45);
+printf("%d ", 2 + 3 * 4 + 5 == 19);
+printf("%d ", (2 + 3) * (4 + 5) == 45);
+return 0;
+}
+
+A) 1 0 1
+B) 1 1 0
+C) 0 0 1
+D) 0 1 1
+E) None
+
+
+Q9.
+What will be the output of this below program?
+
+#include<stdio.h>
+int main() {
+int a = 1, b = 4, c = 10;
+c = a = 10 == b + 6;
+printf("a=%d, b=%d, c=%d", a, b, c);
+return 0;
+}
+
+
+A) a=10, b=4, c=1
+B) a=1, b=4, c=0
+C) a=0, b=10, c=1
+D) Compiler Error
+E) a=1, b=4, c=1
+
+Q10.
+What will be the output of this below program?
+
+#include<stdio.h>
+int main() {
+int x = 15;
+int y = 2;
+int z = x / y + x % y;
+printf("z = %d\n", z);
+return 0;
+}
+
+A) z = 7
+B) z = 8
+C) z = 9
+D) z = 14
+E) z = 15
+
+
+
+Day_5[4 ... CQ].txt
+Displaying Day_5[4 Programming Question 10 MCQ].txt.

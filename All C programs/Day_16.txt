@@ -1,0 +1,227 @@
+Q1.Palindrome Or Not
+Write a C program to check whether a given integer is a palindrome. A number is considered a palindrome if the reverse of the number is equal to the original number. 
+The program should prompt the user to enter an integer, reverse the number, and then compare it to the original number to determine if it is a palindrome.
+
+Sample input  : Enter an integer: 131
+Sample output : 131 is palindrome number.
+
+Sample input  : Enter an integer: 1121 
+Sample output : 1121 is not palindrome number.
+Sample Input
+131
+Sample Output
+131 is palindrome number.
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,r,rev=0;
+    scanf("%d",&n);
+    int m=n;
+    while(m!=0)
+    {
+        r=m%10;
+        rev=rev*10+r;
+        m=m/10;
+    }
+    if(n==rev || n==0)printf("%d is a palindrome number.",n);
+    else
+    printf("%d is not a palindrome number.",n);
+    return 0;
+}
+
+Q2.ProdcutOfTheDigit
+(USING WHILE LOOP) Write a C program to calculate the product of the digits of a given integer. 
+If the number is negative, convert it into positive number before calculating the product.
+
+Sample input  : Enter a number: 1234
+Sample output : The product of the digits is: 24
+
+Sample input  : Enter a number: -567
+Sample output : The product of the digits is: 210
+Sample Input
+1234
+Sample Output
+The product of the digits is: 24
+
+ANS1:
+#include<stdio.h>
+int main()
+{
+    int n,r,s=1;
+    scanf("%d",&n);
+    if(n>0)
+    {
+        while(n!=0)
+        {
+        r=n%10;
+        s=s*r;
+        n=n/10;
+        }
+          printf("The product of the digits is: %d",s);
+    }   
+
+    else
+    {
+        n=-n;
+        while(n!=0)
+        {
+        r=n%10;
+        s=s*r;
+        n=n/10;  
+        }
+        printf("The product of the digits is: %d",s);
+    }   
+ 
+
+    return 0;
+
+}
+
+ANS2:
+#include<stdio.h>
+int main()
+{
+    int n,r,prod=1;
+    scanf("%d",&n);
+    if(n<0)
+    n=-n;
+    while(n!=0)
+    {
+      r=n%10;
+      prod=prod*r;
+      n=n/10;  
+    }
+     printf("The product of the digits is: %d",prod);
+    return 0;
+
+}
+
+Q3.write a C program to find the factorial of a given number. Take the input from the user.
+Input as :
+	Enter a number : 5
+Output as :
+	Factoria of 5 : 120
+Sample Input
+5
+Sample Output
+Factorial of 5: 120
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,f=1;
+    scanf("%d",&n);
+    int m=n;
+  if(n>=0)
+  {
+    while(n!=0)
+    {
+        f=f*n;
+        n--;
+    }
+    printf("Factorial of %d: %d",m,f);
+  }
+  else
+  printf("Factorial is not defined for negative numbers.");
+
+    return 0;
+}
+
+Q4.NumbersInWords
+Write a C program that converts a given integer into its corresponding word representation for each digit. 
+The program should take an integer as input and output each digit of the number in words, separated by spaces.
+
+Sample input  : 1256
+Sample output : one two five six
+Sample Input
+1256
+Sample Output
+one
+two
+five
+six
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int n,r,rev=0;
+    scanf("%d",&n);
+    if(n<0)
+    {
+    n=-n;
+    printf("minus\n");
+    }
+    if(n==0)
+    {
+        printf("zero");
+        return 0;
+    }
+    int t=n;
+      while(n>0)
+      {
+        int r=n%10;
+        rev=rev*10+r;
+        n/=10;
+      }
+      //6521
+     while(rev>0)
+     {
+        int r=rev%10;
+        switch(r)
+        {
+            case 1: printf("one\n"); break;
+            case 2: printf("two\n"); break;
+            case 3: printf("three\n"); break;
+            case 4: printf("four\n"); break;
+            case 5: printf("five\n"); break;
+            case 6: printf("six\n"); break;
+            case 7: printf("seven\n"); break;
+            case 8: printf("eight\n"); break;
+            case 9: printf("nine\n"); break;
+        }
+        rev/=10;
+
+     }
+   
+    return 0;
+
+}
+
+
+Q5.FindHighestDigit
+Write a C program to find the Maximum digit in a given integer number. 
+For example, if the input number is 153830, the output should be 8 since 8 is the highest digit in the number.
+
+Sample input : 153830
+
+Sample Output : 8 is highest digit in the number.
+Sample Input
+153830
+Sample Output
+8 is the highest digit in the number.
+
+ANS:
+#include<stdio.h>
+#include<stdlib.h>
+int main()
+{
+    int n,digit,maxdigit;
+    scanf("%d",&n);
+    if(n<0)n=-n;
+    while(n!=0)
+    {
+        digit=n%10;
+        if(digit>maxdigit)
+        {
+            maxdigit=digit;
+        }
+        n=n/10;
+    }
+    printf("%d is the highest digit in the number.",maxdigit);
+   
+    return 0;
+}

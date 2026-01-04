@@ -1,0 +1,111 @@
+Q1.CountTheFrequencyOfEachElement
+Write a program in C to count the frequency of each element of an array.
+
+Sample input :
+Enter size of array : 5
+Enter 5 elements    : 43 25 12 43 43 
+
+Sample output :
+The frequency of all elements of an array :
+25 occurs 1 times
+12 occurs 1 times
+43 occurs 3 times
+Sample Input
+5
+43 25 12 43 43
+Sample Output
+25 occurs 1 times
+12 occurs 1 times
+43 occurs 3 times
+
+ANS:
+
+
+
+
+
+
+
+Q2.DeleteElementGivenElementFromArray
+Write a C program to delete a given element from an array.
+
+Sample input :
+Enter the number of elements in the array: 8
+Enter 8 elements : 10 20 30 30 30 40 50 30
+Enter the element to be deleted: 30
+
+Sample output :
+Array after deletion: 10 20 40 50
+Sample Input
+8
+10 20 30 30 30 40 50 30
+30
+Sample Output
+10 20 40 50
+
+ANS:
+
+
+
+
+
+
+Q3.Remove Unique Elements
+[Title:- Remove Unique Elements]
+---------------------------------
+Write a c program to remove all unique elements from an array and return a new array containing only the duplicate elements.
+
+The program should take an array of integers as input, process it to remove the unique elements, and return a new array with only the elements that occur more than once.
+
+Example :-
+----------
+Input: arr = {1, 2, 3, 1, 1, 1, 2, 4, 5}
+Output: [1, 2, 1, 1, 1, 2]
+
+Test-Cases :-
+-------------
+Test-Case-1 :-
+--------------
+Input :- arr = {1, 2, 3, 1, 1, 1, 2, 4, 5}
+--------
+Output :- 1 2 1 1 1 2
+---------
+Explanation: Only the duplicate elements 1 and 2 are retained in the output array.
+
+Test-Case-2 :-
+--------------
+Input :- arr = {5, 6, 7, 8, 9}
+--------
+Output :- 
+---------
+Explanation :- All elements are unique, so the output is an empty array.
+--------------
+
+Test-Case-3 :-
+--------------
+Input :- arr = {1, 1, 1, 1, 1}
+--------
+Output :- 1 1 1 1 1
+----------
+Explanation :- All elements are duplicates, so the output is the same as the input.
+--------------
+
+Test-Case-4 :-
+--------------
+Input :- arr = {} -> if size of the array is 0
+--------
+Output :- 
+----------
+Explanation :- The input is an empty array, so the output is also an empty array. Would you like me to provide the Java code implementation for this question?
+--------------
+Sample Input
+5
+1
+2
+3
+1
+2
+Sample Output
+1 2 1 2 
+
+ANS:

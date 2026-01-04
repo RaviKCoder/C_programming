@@ -1,0 +1,153 @@
+Q1.CounTheVowelConsonantDigitandSpecialCharacter
+ Write a C program to count the Count the vowel, Consonant, Digit and Special Character in a given String .
+--------
+Sample input : Enter a String : Nareshit @123
+
+Sample output  :
+Vowel count is : 3
+Consonant count is : 5
+Digit count is : 3
+Special Character count is : 1
+Sample Input
+Nareshit@123
+Sample Output
+Vowel count is : 3
+Consonant count is : 5
+Digit count is : 3
+Special Character count is : 1
+
+ANS:
+#include<stdio.h>
+int main()
+{
+    int i,v,c,d,spe,schar;
+    char s[100];
+    printf("Enter a string:");
+    scanf("%[^\n]",s);
+    for(v=c=d=spe=schar=i=0;s[i];i++)
+    {
+      if(s[i]>='a' && s[i]<='z') s[i]-=32;
+      if(s[i]>='A' && s[i]<='Z')
+      {
+          if(s[i]=='A' || s[i]=='E' || s[i]=='I' || s[i]=='O'  || s[i]=='U') v++;
+          else c++;
+      }
+          else if(s[i]>='0' && s[i]<='9') d++;
+          else if(s[i]==' ')spe++;
+          else schar++;
+   
+    }
+    printf("Vowel count is : %d\n",v);
+    printf("Consonant count is : %d\n",c);
+    printf("Digit count is : %d\n",d);
+    printf("Special Character count is : %d\n",schar);
+    printf("space count is : %d\n",spe);
+    return 0;
+}
+
+
+
+Q2.StringContainsAnyVowelOrNot.
+Write a C program to check is the String contains any vowel or not.
+--------
+Sample input  : Enter a String : Apple
+Sample output  : This String contains vowel.
+
+Sample input : Enter a String : Rhythm
+Sample output  : There is no vowel present in this String.
+Sample Input
+Apple
+Sample Output
+This String contains vowel.
+
+ANS:
+#include <stdio.h>
+#include<ctype.h>
+int main()
+{
+    char s[100];
+    int flag=0;
+    printf("Enter any string:");
+    scanf("%s",s);
+    for(int i=0;s[i];i++)
+    {
+        if(s[i]>='a' && s[i]<='z' || s[i]>='A' && s[i]>='Z')
+        {
+          if(tolower(s[i])=='a' || tolower(s[i])=='e' || tolower(s[i])=='i' || tolower(s[i])=='o' || tolower(s[i])=='u')
+          {
+              flag=1;
+              break;
+          }
+        }
+    }
+    if(flag==1) printf("This String contains vowel.");
+    else printf("There is no vowel present in this String.");
+    return 0;
+}
+
+Q3.SortString
+Write a C program to sort the string data and print it.
+
+input 1:
+-------
+	 Enter a String : apple
+
+output  : 
+---------
+	After Sorting the String is : aelpp
+Sample Input
+apple
+Sample Output
+aelpp
+
+ANS:
+#include <stdio.h>
+int main()
+{
+    int i,j;
+    char s[100];
+    printf("Enter the string");
+    scanf("%[^\n]",s);
+    for(i=0;s[i]!='\0';i++)
+    {
+        for(j=i+1;s[j]!='\0';j++)
+        {
+          if(s[i]>s[j])
+          {
+              int temp=s[i];
+                  s[i]=s[j];
+                  s[j]=temp;
+          }
+        }
+    }
+    printf("%s",s);
+    return 0;
+}
+
+Q4.CountDigit
+Write a C program to count the number of alphabet present in a given String .
+Sample input  : Apple
+Sample output  : The count of alphabet is : 5
+Sample Input
+Apple
+Sample Output
+The count of alphabet is: 5
+
+ANS:
+#include <stdio.h>
+int main()
+{
+    int i,count=0;
+    char s[100];
+    printf("Enter the string:");
+    scanf("%[^\n]",s);
+    for(i=0;s[i]!='\0';i++)
+    {
+        if(s[i]!='\0')
+        {
+            count++;
+        }
+    }
+    printf("The count of alphabet is: %d",count);
+    return 0;
+}
